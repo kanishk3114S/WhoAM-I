@@ -1,0 +1,16 @@
+{
+  "name": "daily-cricket",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Daily Cricket — Chrome Side Panel extension and Express API",
+  "scripts": {
+    "install:client": "cd client && npm install",
+    "install:server": "cd server && npm install",
+    "install:all": "npm run install:client && npm run install:server",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build:client": "npm --prefix client run build",
+    "start:server": "npm --prefix server run start",
+    "verify:phase0": "node scripts/verify-phase0.mjs"
+  }
+}
