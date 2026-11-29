@@ -3,11 +3,17 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { env } from './config/env.js';
 import healthRoutes from './routes/health.routes.js';
+import { requestIdMiddleware } from './middleware/request-id.js';
+import { apiRateLimiter } from './middleware/rate-limit.js';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
 
 const app = express();
 
 app.disable('x-powered-by');
+// Do not trust X-Forwarded-For unless an explicit trusted reverse proxy is configured
+app.set('trust proxy', false);
+
+app.use(requestIdMiddleware);
 
 app.use(
   helmet({
@@ -45,13 +51,17 @@ const corsOptions = {
     callback(corsError);
   },
   methods: ['GET', 'POST', 'OPTIONS'],
-  allowedHeaders: ['Content-Type'],
+  allowedHeaders: ['Content-Type', 'X-Request-Id'],
 };
 
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '16kb' }));
 
+// Health endpoints stay unthrottled for operational probes
 app.use('/health', healthRoutes);
+
+// Protect future /api routes with bounded in-memory rate limiting
+app.use('/api', apiRateLimiter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

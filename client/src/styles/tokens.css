@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces — dark stadium palette */
+  --dc-bg-canvas: #090d0b;
+  --dc-bg-surface: #101714;
+  --dc-bg-surface-elevated: #16201b;
+  --dc-bg-surface-inset: #0c120f;
+
+  /* Borders & scorecard dividers */
+  --dc-border-subtle: rgba(163, 184, 173, 0.14);
+  --dc-border-strong: rgba(163, 184, 173, 0.26);
+  --dc-border-pitch: rgba(52, 211, 153, 0.34);
+
+  /* Typography */
+  --dc-text-primary: #f4f7f5;
+  --dc-text-secondary: #b7c6bd;
+  --dc-text-muted: #82958a;
+
+  /* Cricket-field green accent */
+  --dc-accent: #10b981;
+  --dc-accent-hover: #059669;
+  --dc-accent-soft: rgba(16, 185, 129, 0.12);
+  --dc-accent-text: #6ee7b7;
+
+  /* Semantic feedback */
+  --dc-success-text: #6ee7b7;
+  --dc-success-bg: rgba(16, 185, 129, 0.12);
+  --dc-success-border: rgba(52, 211, 153, 0.32);
+
+  --dc-warning-text: #fcd34d;
+  --dc-warning-bg: rgba(245, 158, 11, 0.12);
+  --dc-warning-border: rgba(251, 191, 36, 0.32);
+
+  --dc-error-text: #fca5a5;
+  --dc-error-bg: rgba(239, 68, 68, 0.12);
+  --dc-error-border: rgba(248, 113, 113, 0.34);
+
+  /* Layout, radius, elevation, focus */
+  --dc-radius-sm: 6px;
+  --dc-radius-md: 10px;
+  --dc-radius-lg: 12px;
+  --dc-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --dc-focus-ring: 0 0 0 2px #090d0b, 0 0 0 4px #34d399;
+}

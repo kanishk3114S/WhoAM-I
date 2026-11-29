@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { env } from './env.js';
 
 let listenersRegistered = false;
+let activeUriConfigured = Boolean(env.mongodbUri);
 
 function registerConnectionListeners() {
   if (listenersRegistered) {
@@ -24,7 +25,7 @@ function registerConnectionListeners() {
 }
 
 export function getDatabaseStatus() {
-  if (!env.mongodbUri) {
+  if (!activeUriConfigured && mongoose.connection.readyState === 0) {
     return 'not_configured';
   }
 
@@ -40,8 +41,15 @@ export function getDatabaseStatus() {
   }
 }
 
-export async function connectDB() {
-  if (!env.mongodbUri) {
+export function isDatabaseReady() {
+  return mongoose.connection.readyState === 1;
+}
+
+export async function connectDB(uriOverride = env.mongodbUri) {
+  const uri = typeof uriOverride === 'string' ? uriOverride.trim() : '';
+  activeUriConfigured = Boolean(uri);
+
+  if (!uri) {
     console.warn(
       '[db] Database is not configured: MONGODB_URI is empty. Server is running without MongoDB.'
     );
@@ -51,7 +59,7 @@ export async function connectDB() {
   registerConnectionListeners();
 
   try {
-    await mongoose.connect(env.mongodbUri, {
+    await mongoose.connect(uri, {
       serverSelectionTimeoutMS: 5000,
     });
     return { connected: true, status: getDatabaseStatus() };
@@ -67,4 +75,5 @@ export async function disconnectDB() {
   if (mongoose.connection.readyState !== 0) {
     await mongoose.disconnect();
   }
+  activeUriConfigured = Boolean(env.mongodbUri);
 }

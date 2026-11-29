@@ -1,10 +1,69 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
-:root {
-  color-scheme: dark;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-body {
-  margin: 0;
+html,
+body,
+#root {
+  width: 100%;
   min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--dc-bg-canvas);
+  color: var(--dc-text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scorecard subtle seam/pitch stripe */
+.dc-pitch-rule {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--dc-accent) 0%,
+    rgba(16, 185, 129, 0.25) 60%,
+    transparent 100%
+  );
+}
+
+/* Accessible keyboard focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--dc-focus-ring);
+}
+
+/* Surface & border utility helpers backed by design tokens */
+.dc-surface {
+  background-color: var(--dc-bg-surface);
+  border: 1px solid var(--dc-border-subtle);
+  border-radius: var(--dc-radius-md);
+  box-shadow: var(--dc-shadow-card);
+}
+
+.dc-surface-inset {
+  background-color: var(--dc-bg-surface-inset);
+  border: 1px solid var(--dc-border-subtle);
+  border-radius: var(--dc-radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
