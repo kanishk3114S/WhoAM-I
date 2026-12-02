@@ -16,11 +16,33 @@ const processedRequestSchema = new mongoose.Schema(
       minlength: [8, 'processed requestId must be at least 8 characters'],
       maxlength: [100, 'processed requestId must not exceed 100 characters'],
     },
+    fingerprint: {
+      type: String,
+      default: null,
+      trim: true,
+      lowercase: true,
+      validate: {
+        validator: (val) => val === null || /^[a-f0-9]{64}$/.test(val),
+        message: 'processed fingerprint must be null or a 64-char SHA-256 hex digest.',
+      },
+    },
+    httpStatus: {
+      type: Number,
+      default: 200,
+      validate: {
+        validator: (val) => Number.isInteger(val) && val >= 200 && val <= 599,
+        message: 'processed httpStatus must be an integer between 200 and 599.',
+      },
+    },
     responseCode: {
       type: String,
       required: [true, 'processed responseCode is required'],
       trim: true,
       maxlength: [60, 'processed responseCode must not exceed 60 characters'],
+    },
+    responsePayload: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
     },
     createdAt: {
       type: Date,
@@ -164,6 +186,47 @@ gameSessionSchema.index(
   { installationIdHash: 1, challengeDate: 1, mode: 1 },
   { unique: true }
 );
+
+gameSessionSchema.pre('validate', function enforceSessionStateInvariants() {
+  if (this.status === 'playing') {
+    if (this.result !== null) {
+      this.invalidate('result', 'Active playing session must have result = null.');
+    }
+    if (this.completedAt !== null) {
+      this.invalidate('completedAt', 'Active playing session must have completedAt = null.');
+    }
+    if (this.attemptsUsed > 2) {
+      this.invalidate('attemptsUsed', 'Playing session cannot exceed 2 attemptsUsed.');
+    }
+  } else if (this.status === 'won') {
+    if (this.result !== 'won') {
+      this.invalidate('result', 'Won session must have result = "won".');
+    }
+    if (!(this.completedAt instanceof Date) || Number.isNaN(this.completedAt.getTime())) {
+      this.invalidate('completedAt', 'Won session requires a valid completedAt timestamp.');
+    }
+    if (this.attemptsUsed < 1 || this.unlockedClues !== 3) {
+      this.invalidate('unlockedClues', 'Won session must have attemptsUsed >= 1 and unlockedClues === 3.');
+    }
+  } else if (this.status === 'lost') {
+    if (this.result !== 'lost') {
+      this.invalidate('result', 'Lost session must have result = "lost".');
+    }
+    if (!(this.completedAt instanceof Date) || Number.isNaN(this.completedAt.getTime())) {
+      this.invalidate('completedAt', 'Lost session requires a valid completedAt timestamp.');
+    }
+    if (this.attemptsUsed !== 3 || this.unlockedClues !== 3) {
+      this.invalidate('attemptsUsed', 'Lost session must have attemptsUsed === 3 and unlockedClues === 3.');
+    }
+  } else if (this.status === 'expired') {
+    if (this.result !== null) {
+      this.invalidate('result', 'Expired session must have result = null.');
+    }
+    if (!(this.completedAt instanceof Date) || Number.isNaN(this.completedAt.getTime())) {
+      this.invalidate('completedAt', 'Expired session requires a valid completedAt timestamp.');
+    }
+  }
+});
 
 export const GameSession =
   mongoose.models.GameSession || mongoose.model('GameSession', gameSessionSchema);

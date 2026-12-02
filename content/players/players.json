@@ -1,0 +1,796 @@
+[
+  {
+    "playerId": "player_jasprit_bumrah",
+    "canonicalName": "Jasprit Bumrah",
+    "normalizedName": "jasprit bumrah",
+    "acceptedAliases": [
+      "J Bumrah",
+      "JJ Bumrah"
+    ],
+    "country": "India",
+    "role": "bowler",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2016,
+    "retired": false,
+    "profileSummary": "Indian right-arm fast bowler representing India across Test, ODI, and T20I cricket.",
+    "sourceRefs": [
+      "source_jasprit_bumrah_primary",
+      "source_jasprit_bumrah_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_ellyse_perry",
+    "canonicalName": "Ellyse Perry",
+    "normalizedName": "ellyse perry",
+    "acceptedAliases": [
+      "E Perry",
+      "EA Perry"
+    ],
+    "country": "Australia",
+    "role": "all-rounder",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast-medium",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2007,
+    "retired": false,
+    "profileSummary": "Australian international cricketer and former dual-sport international who debuted in 2007.",
+    "sourceRefs": [
+      "source_ellyse_perry_primary",
+      "source_ellyse_perry_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_ben_stokes",
+    "canonicalName": "Ben Stokes",
+    "normalizedName": "ben stokes",
+    "acceptedAliases": [
+      "B Stokes",
+      "BA Stokes"
+    ],
+    "country": "England",
+    "role": "all-rounder",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm fast-medium",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2011,
+    "retired": true,
+    "profileSummary": "English left-handed batting and right-arm pace-bowling all-rounder and Test captain.",
+    "sourceRefs": [
+      "source_ben_stokes_primary",
+      "source_ben_stokes_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_kane_williamson",
+    "canonicalName": "Kane Williamson",
+    "normalizedName": "kane williamson",
+    "acceptedAliases": [
+      "K Williamson",
+      "KS Williamson"
+    ],
+    "country": "New Zealand",
+    "role": "batter",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm offbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2010,
+    "retired": true,
+    "profileSummary": "New Zealand right-handed top-order batter who captained the Black Caps across formats.",
+    "sourceRefs": [
+      "source_kane_williamson_primary",
+      "source_kane_williamson_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_quinton_de_kock",
+    "canonicalName": "Quinton de Kock",
+    "normalizedName": "quinton de kock",
+    "acceptedAliases": [
+      "Q de Kock",
+      "QDK"
+    ],
+    "country": "South Africa",
+    "role": "wicketkeeper",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2012,
+    "retired": false,
+    "profileSummary": "South African left-handed wicketkeeper-batter who played across all three international formats.",
+    "sourceRefs": [
+      "source_quinton_de_kock_primary",
+      "source_quinton_de_kock_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_wasim_akram",
+    "canonicalName": "Wasim Akram",
+    "normalizedName": "wasim akram",
+    "acceptedAliases": [
+      "W Akram"
+    ],
+    "country": "Pakistan",
+    "role": "bowler",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Left-arm fast",
+    "formats": [
+      "Test",
+      "ODI"
+    ],
+    "debutYear": 1984,
+    "retired": true,
+    "profileSummary": "Former Pakistan left-arm fast bowler and captain, inducted into the ICC Cricket Hall of Fame.",
+    "sourceRefs": [
+      "source_wasim_akram_primary",
+      "source_wasim_akram_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_muttiah_muralitharan",
+    "canonicalName": "Muttiah Muralitharan",
+    "normalizedName": "muttiah muralitharan",
+    "acceptedAliases": [
+      "M Muralitharan",
+      "Murali"
+    ],
+    "country": "Sri Lanka",
+    "role": "bowler",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm offbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 1992,
+    "retired": true,
+    "profileSummary": "Former Sri Lankan off-spin bowler and ICC Hall of Fame inductee holding the Test and ODI wicket records.",
+    "sourceRefs": [
+      "source_muttiah_muralitharan_primary",
+      "source_muttiah_muralitharan_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_smriti_mandhana",
+    "canonicalName": "Smriti Mandhana",
+    "normalizedName": "smriti mandhana",
+    "acceptedAliases": [
+      "S Mandhana",
+      "SS Mandhana"
+    ],
+    "country": "India",
+    "role": "batter",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm medium",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2013,
+    "retired": false,
+    "profileSummary": "Indian left-handed opening batter who debuted internationally in 2013 and won ICC Player of the Year.",
+    "sourceRefs": [
+      "source_smriti_mandhana_primary",
+      "source_smriti_mandhana_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_brian_lara",
+    "canonicalName": "Brian Lara",
+    "normalizedName": "brian lara",
+    "acceptedAliases": [
+      "B Lara",
+      "BC Lara"
+    ],
+    "country": "West Indies",
+    "role": "batter",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI"
+    ],
+    "debutYear": 1990,
+    "retired": true,
+    "profileSummary": "Former West Indies left-handed batter and captain who holds the highest individual Test and first-class scores.",
+    "sourceRefs": [
+      "source_brian_lara_primary",
+      "source_brian_lara_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_shakib_al_hasan",
+    "canonicalName": "Shakib Al Hasan",
+    "normalizedName": "shakib al hasan",
+    "acceptedAliases": [
+      "S Al Hasan",
+      "SAH"
+    ],
+    "country": "Bangladesh",
+    "role": "all-rounder",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Slow left-arm orthodox",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2006,
+    "retired": false,
+    "profileSummary": "Bangladeshi left-handed batter and slow left-arm orthodox spinner who debuted in 2006.",
+    "sourceRefs": [
+      "source_shakib_al_hasan_primary",
+      "source_shakib_al_hasan_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_rashid_khan",
+    "canonicalName": "Rashid Khan",
+    "normalizedName": "rashid khan",
+    "acceptedAliases": [
+      "R Khan",
+      "Rashid Khan Arman"
+    ],
+    "country": "Afghanistan",
+    "role": "bowler",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm legbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2015,
+    "retired": false,
+    "profileSummary": "Afghan right-arm leg-spin bowler and T20I captain who debuted internationally in 2015.",
+    "sourceRefs": [
+      "source_rashid_khan_primary",
+      "source_rashid_khan_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_alyssa_healy",
+    "canonicalName": "Alyssa Healy",
+    "normalizedName": "alyssa healy",
+    "acceptedAliases": [
+      "A Healy",
+      "AJ Healy"
+    ],
+    "country": "Australia",
+    "role": "wicketkeeper",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2010,
+    "retired": true,
+    "profileSummary": "Former Australian wicketkeeper-batter and national captain who debuted internationally in 2010.",
+    "sourceRefs": [
+      "source_alyssa_healy_primary",
+      "source_alyssa_healy_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_joe_root",
+    "canonicalName": "Joe Root",
+    "normalizedName": "joe root",
+    "acceptedAliases": [
+      "J Root",
+      "JE Root"
+    ],
+    "country": "England",
+    "role": "batter",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm offbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2012,
+    "retired": false,
+    "profileSummary": "English right-handed batter and former Test captain, England's all-time leading Test run-scorer.",
+    "sourceRefs": [
+      "source_joe_root_primary",
+      "source_joe_root_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_ms_dhoni",
+    "canonicalName": "Mahendra Singh Dhoni",
+    "normalizedName": "mahendra singh dhoni",
+    "acceptedAliases": [
+      "MS Dhoni",
+      "M S Dhoni",
+      "Mahi"
+    ],
+    "country": "India",
+    "role": "wicketkeeper",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm medium",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2004,
+    "retired": true,
+    "profileSummary": "Former Indian captain and wicketkeeper-batter who won all three major white-ball ICC trophies.",
+    "sourceRefs": [
+      "source_ms_dhoni_primary",
+      "source_ms_dhoni_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_ab_de_villiers",
+    "canonicalName": "AB de Villiers",
+    "normalizedName": "ab de villiers",
+    "acceptedAliases": [
+      "Abraham de Villiers",
+      "ABDV"
+    ],
+    "country": "South Africa",
+    "role": "batter",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm medium",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2004,
+    "retired": true,
+    "profileSummary": "Former South African batter, wicketkeeper, and captain inducted into the ICC Cricket Hall of Fame.",
+    "sourceRefs": [
+      "source_ab_de_villiers_primary",
+      "source_ab_de_villiers_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_sophie_devine",
+    "canonicalName": "Sophie Devine",
+    "normalizedName": "sophie devine",
+    "acceptedAliases": [
+      "S Devine",
+      "SFM Devine"
+    ],
+    "country": "New Zealand",
+    "role": "all-rounder",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm medium",
+    "formats": [
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2006,
+    "retired": false,
+    "profileSummary": "New Zealand all-rounder and captain of the White Ferns who also represented her nation in field hockey.",
+    "sourceRefs": [
+      "source_sophie_devine_primary",
+      "source_sophie_devine_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_kumar_sangakkara",
+    "canonicalName": "Kumar Sangakkara",
+    "normalizedName": "kumar sangakkara",
+    "acceptedAliases": [
+      "K Sangakkara",
+      "KC Sangakkara"
+    ],
+    "country": "Sri Lanka",
+    "role": "wicketkeeper",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2000,
+    "retired": true,
+    "profileSummary": "Former Sri Lankan captain and wicketkeeper-batter inducted into the ICC Hall of Fame and former MCC president.",
+    "sourceRefs": [
+      "source_kumar_sangakkara_primary",
+      "source_kumar_sangakkara_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_babar_azam",
+    "canonicalName": "Babar Azam",
+    "normalizedName": "babar azam",
+    "acceptedAliases": [
+      "B Azam",
+      "Mohammad Babar Azam"
+    ],
+    "country": "Pakistan",
+    "role": "batter",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2015,
+    "retired": false,
+    "profileSummary": "Pakistani right-handed top-order batter and former all-format national captain who debuted in 2015.",
+    "sourceRefs": [
+      "source_babar_azam_primary",
+      "source_babar_azam_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_meg_lanning",
+    "canonicalName": "Meg Lanning",
+    "normalizedName": "meg lanning",
+    "acceptedAliases": [
+      "M Lanning",
+      "MM Lanning"
+    ],
+    "country": "Australia",
+    "role": "batter",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2010,
+    "retired": true,
+    "profileSummary": "Former Australian captain and right-handed top-order batter who led Australia to five ICC titles.",
+    "sourceRefs": [
+      "source_meg_lanning_primary",
+      "source_meg_lanning_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_ravichandran_ashwin",
+    "canonicalName": "Ravichandran Ashwin",
+    "normalizedName": "ravichandran ashwin",
+    "acceptedAliases": [
+      "R Ashwin",
+      "Ravi Ashwin"
+    ],
+    "country": "India",
+    "role": "all-rounder",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm offbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2010,
+    "retired": true,
+    "profileSummary": "Former Indian off-spin all-rounder who retired from international cricket in December 2024 with 537 Test wickets.",
+    "sourceRefs": [
+      "source_ravichandran_ashwin_primary",
+      "source_ravichandran_ashwin_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_curtly_ambrose",
+    "canonicalName": "Curtly Ambrose",
+    "normalizedName": "curtly ambrose",
+    "acceptedAliases": [
+      "C Ambrose",
+      "CEL Ambrose"
+    ],
+    "country": "West Indies",
+    "role": "bowler",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "formats": [
+      "Test",
+      "ODI"
+    ],
+    "debutYear": 1988,
+    "retired": true,
+    "profileSummary": "Former West Indies right-arm fast bowler inducted into the ICC Hall of Fame with 405 Test wickets.",
+    "sourceRefs": [
+      "source_curtly_ambrose_primary",
+      "source_curtly_ambrose_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_jos_buttler",
+    "canonicalName": "Jos Buttler",
+    "normalizedName": "jos buttler",
+    "acceptedAliases": [
+      "J Buttler",
+      "JC Buttler"
+    ],
+    "country": "England",
+    "role": "wicketkeeper",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2011,
+    "retired": false,
+    "profileSummary": "English white-ball wicketkeeper-batter who captained England to the 2022 Men's T20 World Cup title.",
+    "sourceRefs": [
+      "source_jos_buttler_primary",
+      "source_jos_buttler_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_kagiso_rabada",
+    "canonicalName": "Kagiso Rabada",
+    "normalizedName": "kagiso rabada",
+    "acceptedAliases": [
+      "K Rabada",
+      "KG Rabada"
+    ],
+    "country": "South Africa",
+    "role": "bowler",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2014,
+    "retired": false,
+    "profileSummary": "South African right-arm fast bowler who debuted in 2014 and reached 300 Test wickets in 2024.",
+    "sourceRefs": [
+      "source_kagiso_rabada_primary",
+      "source_kagiso_rabada_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_mithali_raj",
+    "canonicalName": "Mithali Raj",
+    "normalizedName": "mithali raj",
+    "acceptedAliases": [
+      "M Raj",
+      "MD Raj"
+    ],
+    "country": "India",
+    "role": "batter",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm legbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 1999,
+    "retired": true,
+    "profileSummary": "Former Indian captain and right-handed batter who retired in 2022 as the highest run-scorer in women's ODIs.",
+    "sourceRefs": [
+      "source_mithali_raj_primary",
+      "source_mithali_raj_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_trent_boult",
+    "canonicalName": "Trent Boult",
+    "normalizedName": "trent boult",
+    "acceptedAliases": [
+      "T Boult",
+      "TA Boult"
+    ],
+    "country": "New Zealand",
+    "role": "bowler",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Left-arm fast-medium",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2011,
+    "retired": true,
+    "profileSummary": "New Zealand left-arm swing bowler who represented the Black Caps across formats from 2011 to 2024.",
+    "sourceRefs": [
+      "source_trent_boult_primary",
+      "source_trent_boult_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_pat_cummins",
+    "canonicalName": "Pat Cummins",
+    "normalizedName": "pat cummins",
+    "acceptedAliases": [
+      "P Cummins",
+      "PJ Cummins"
+    ],
+    "country": "Australia",
+    "role": "bowler",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 2011,
+    "retired": false,
+    "profileSummary": "Australian right-arm fast bowler and Test/ODI captain who led Australia to 2023 WTC and ODI World Cup titles.",
+    "sourceRefs": [
+      "source_pat_cummins_primary",
+      "source_pat_cummins_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_harmanpreet_kaur",
+    "canonicalName": "Harmanpreet Kaur",
+    "normalizedName": "harmanpreet kaur",
+    "acceptedAliases": [
+      "H Kaur",
+      "Harmanpreet Kaur Bhullar"
+    ],
+    "country": "India",
+    "role": "all-rounder",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm offbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2009,
+    "retired": false,
+    "profileSummary": "Indian right-handed middle-order batter and all-rounder who debuted internationally in 2009.",
+    "sourceRefs": [
+      "source_harmanpreet_kaur_primary",
+      "source_harmanpreet_kaur_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_andy_flower",
+    "canonicalName": "Andy Flower",
+    "normalizedName": "andy flower",
+    "acceptedAliases": [
+      "A Flower",
+      "Andrew Flower"
+    ],
+    "country": "Zimbabwe",
+    "role": "wicketkeeper",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": null,
+    "formats": [
+      "Test",
+      "ODI"
+    ],
+    "debutYear": 1992,
+    "retired": true,
+    "profileSummary": "Former Zimbabwe wicketkeeper-batter and captain inducted into the ICC Hall of Fame, later an elite coach.",
+    "sourceRefs": [
+      "source_andy_flower_primary",
+      "source_andy_flower_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_kevin_o_brien",
+    "canonicalName": "Kevin O'Brien",
+    "normalizedName": "kevin o'brien",
+    "acceptedAliases": [
+      "K O Brien",
+      "KJ O Brien",
+      "Kevin OBrien"
+    ],
+    "country": "Ireland",
+    "role": "all-rounder",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm medium-fast",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I"
+    ],
+    "debutYear": 2006,
+    "retired": true,
+    "profileSummary": "Former Irish all-rounder who hit a 50-ball World Cup century in 2011 and Ireland's maiden Test century.",
+    "sourceRefs": [
+      "source_kevin_o_brien_primary",
+      "source_kevin_o_brien_wiki"
+    ],
+    "contentStatus": "approved"
+  },
+  {
+    "playerId": "player_sachin_tendulkar",
+    "canonicalName": "Sachin Tendulkar",
+    "normalizedName": "sachin tendulkar",
+    "acceptedAliases": [
+      "S Tendulkar",
+      "SR Tendulkar",
+      "Little Master"
+    ],
+    "country": "India",
+    "role": "batter",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm legbreak",
+    "formats": [
+      "Test",
+      "ODI",
+      "T20I",
+      "IPL"
+    ],
+    "debutYear": 1989,
+    "retired": true,
+    "profileSummary": "Former Indian batter and ICC Hall of Fame inductee holding the record for 100 international centuries.",
+    "sourceRefs": [
+      "source_sachin_tendulkar_primary",
+      "source_sachin_tendulkar_wiki"
+    ],
+    "contentStatus": "approved"
+  }
+]

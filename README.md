@@ -4,26 +4,27 @@
 
 **One cricketer. Three clues. Three guesses. A compact daily ritual inside Chrome's Side Panel.**
 
-![Status](https://img.shields.io/badge/Phase-2%20Backend%20%26%20Models-10b981?style=flat-square)
+![Status](https://img.shields.io/badge/Phase-5%20Connected%20Side%20Panel-10b981?style=flat-square)
 ![Platform](https://img.shields.io/badge/Chrome-Manifest%20V3%20Side%20Panel-18181b?style=flat-square)
 ![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208%20%2B%20Tailwind%204-0f172a?style=flat-square)
 ![Backend](https://img.shields.io/badge/Backend-Express%205%20%2B%20Mongoose%209-0f172a?style=flat-square)
 
 </div>
 
-> **Current Status — Phase 2 (Backend Foundation & Database Models):**  
-> The backend now includes validated runtime config, strict Mongoose schemas (`Player`, `DailyPuzzle`, `GameSession`), request-ID tracing (`X-Request-Id`), structured PRD errors, bounded `/api` rate limiting, `/health` vs `/health/ready`, and an idempotent fictional dev seed (`npm run seed:dev`). The Chrome Side Panel remains the **Phase 1 local UI shell**; game APIs and client integration arrive in Phases 3–7.
+> **Current Status — Phase 5 (Connected React Side Panel UI):**  
+> - **Completed:** The Chrome Side Panel `Today` experience is connected end-to-end to `/api/v1/games/daily/start` and `/api/v1/games/daily/guess` with `chrome.storage.local` persistence (`schemaVersion: 1`), `requestId` idempotent retry recovery, subtle `prefers-reduced-motion`-safe animations, and strict answer isolation.  
+> - **Local Development Target:** Currently configured for `http://localhost:5000/api/v1`. Production deployment requires updating `VITE_API_BASE_URL`, `manifest.json` `host_permissions`, and `content_security_policy.extension_pages` `connect-src` to an explicit `https://` API origin.  
+> - **Runtime Independence:** Live gameplay uses MongoDB editorial content only. Third-party provider adapters (`CricketData`, `Sportmonks`, `Cricsheet`) are never called during gameplay.
 
 ---
 
 ## Quick Navigation
 
 - [Phased Roadmap](#1-phased-roadmap)
-- [Architecture & Security](#2-architecture--security)
-- [Local Setup & MongoDB Configuration](#3-local-setup--mongodb-configuration)
-- [Running, Seeding & Health Endpoints](#4-running-seeding--health-endpoints)
-- [Verification Commands](#5-verification-commands)
-- [Chrome Extension Manual Checklist](#6-chrome-extension-manual-checklist)
+- [Client & Extension Security Configuration](#2-client--extension-security-configuration)
+- [CORS Setup for Unpacked Extension Testing](#3-cors-setup-for-unpacked-extension-testing)
+- [Verification Commands](#4-verification-commands)
+- [Manual Chrome Extension Verification Checklist](#5-manual-chrome-extension-verification-checklist)
 
 ---
 
@@ -32,91 +33,85 @@
 | Phase | Scope | Status |
 |---|---|---|
 | **Phase 0** | Repo foundation, MV3 Side Panel, Express `/health`, isolated MongoDB config | Complete |
-| **Phase 1** | Extension shell, design tokens, `Today` / `Archive` / `Stats` static views, accessibility | Complete |
-| **Phase 2** | Mongoose models (`Player`, `DailyPuzzle`, `GameSession`), readiness, request IDs, rate limit, dev seed | **Current** |
-| **Phase 3–4** | Curated cricket content & daily puzzle engine (`Asia/Kolkata` boundary) | Upcoming |
-| **Phase 5–7** | Connected gameplay, archive & practice mode, `chrome.storage.local` stats | Upcoming |
+| **Phase 1** | Extension shell, design tokens, accessibility, narrow-first Side Panel layout | Complete |
+| **Phase 2** | Mongoose models (`Player`, `DailyPuzzle`, `GameSession`), readiness, request IDs, rate limit | Complete |
+| **Phase 3** | 30 approved players, 60 verified HTTPS sources, 30 published puzzles (`2026-12-01`–`2026-12-30`), Sportmonks PoC | Complete (CricketData PoC pending optional key) |
+| **Phase 4** | Daily puzzle engine (`/api/v1/games/daily/start`, `/api/v1/games/daily/guess`), `Asia/Kolkata` date authority, idempotency | Complete |
+| **Phase 5** | Connected `Today` UI, `chrome.storage.local` cache, idempotent retry UX, narrow host/CSP rules | **Current** (Manual Chrome host check pending) |
+| **Phase 6–7** | Archive & practice APIs/UI, `chrome.storage.local` daily statistics & streaks | Upcoming |
 
 ---
 
-## 2. Architecture & Security
+## 2. Client & Extension Security Configuration
 
-- **Frontend (`client/`):** React 19, Vite 8, Tailwind CSS 4, CSS custom-property tokens (`client/src/styles/tokens.css`), Manifest V3 (`sidePanel` and `storage` permissions only, module service worker, local PNG icons & favicon, relative `./` asset paths, zero source maps).
-- **Backend (`server/`):** Node.js ES modules, Express 5, Mongoose 9, Helmet (CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`), allowlist CORS (no wildcard), `16kb` JSON limit, `trust proxy: false`, request-ID middleware (`X-Request-Id`), bounded in-memory `/api` rate limiter, and generic production 5xx handling.
-- **Database Models (`server/src/models/`):**
-  - `Player`: strict schema, unique `playerId` slug, normalized/alias duplicate guards, `contentStatus` (`draft` | `review` | `approved`).
-  - `DailyPuzzle`: unique `challengeDate` (`YYYY-MM-DD`), `Asia/Kolkata` default, exactly 3 clues (orders `1`, `2`, `3`) with HTTPS source references, and approval/publication metadata invariants.
-  - `GameSession`: server-issued `sessionId`, SHA-256 `installationIdHash` only, unique `{ installationIdHash, challengeDate, mode }`, max 3 unique `normalizedGuesses`, bounded `processedRequests`.
-- **Verification & Seed (`scripts/`):** Dependency-free Node scripts (`verify-phase0.mjs`, `verify-phase1.mjs`, `verify-phase2.mjs`, `seed-dev.mjs`).
+### Client Environment (`client/.env.example`)
 
----
-
-## 3. Local Setup & MongoDB Configuration
-
-### Prerequisites
-- **Node.js:** v20+ recommended (verified on Node `v22.19.0` and npm `10.9.3`)
-- **Google Chrome:** Chrome 114+ desktop (required for the Side Panel API)
-- **MongoDB (optional for `/health`, required for `/health/ready` & `seed:dev`):** Local MongoDB Community Server or a MongoDB Atlas cluster
-
-### Install Dependencies
-
-```bash
-npm run install:all
+```env
+VITE_API_BASE_URL=http://localhost:5000/api/v1
 ```
 
-### Create Local Ignored `server/.env`
+- Copy `client/.env.example` to `client/.env` if you need to override the local API URL.
+- `client/src/config/env.js` permits `http:` **only** for loopback hosts (`localhost`, `127.0.0.1`, `[::1]`) and enforces `https:` for all non-local hosts.
+- Never place database URIs, provider keys, or secrets in `VITE_*` variables.
 
-Copy `server/.env.example` to `server/.env` (`.env` is gitignored — never commit real credentials or place secrets in `VITE_*` variables):
+### Manifest Permissions & CSP (`client/public/manifest.json`)
 
-**Windows (PowerShell):**
-```powershell
-Copy-Item server\.env.example server\.env
-```
+- **Permissions:** Strictly `["sidePanel", "storage"]`.
+- **Host Permissions (local dev):** Strictly `["http://localhost:5000/*"]` (no wildcards or `<all_urls>`).
+- **Extension Pages CSP:** `default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' http://localhost:5000;`
 
-**macOS / Linux:**
-```bash
-cp server/.env.example server/.env
-```
+### Production Configuration Requirements
 
-Set `MONGODB_URI` inside your local `server/.env` to point to your local MongoDB instance (for example, `mongodb://127.0.0.1:27017/daily-cricket`) or your test Atlas cluster. When `MONGODB_URI` is left empty in development, the server still starts cleanly and reports `database: "not_configured"` on `/health`.
-
----
-
-## 4. Running, Seeding & Health Endpoints
-
-| Task | Command | Notes |
-|---|---|---|
-| Start Express API | `npm run dev:server` | Listens on `PORT` (default `5000`) |
-| Start Vite dev server | `npm run dev:client` | Serves UI preview on `http://localhost:5173` |
-| Build Chrome Extension | `npm run build:client` | Outputs unpacked extension to `client/dist/` |
-| Run fictional dev seed | `npm run seed:dev` | Requires `MONGODB_URI`; idempotent & non-destructive |
-
-### `/health` vs `/health/ready`
-
-- **`GET /health` (Liveness):** Always returns HTTP `200` when Express is running, including `database` status (`not_configured`, `connected`, `connecting`, `disconnected`), `timezone`, and `requestId`. Never rate-limited.
-- **`GET /health/ready` (Readiness):** Returns HTTP `200` (`status: "ready"`) **only** when MongoDB is connected; returns HTTP `503` (`error.code: "DATABASE_NOT_READY"`) when MongoDB is unconfigured, connecting, or disconnected—without exposing URIs, hosts, or driver internals.
+Before shipping a production build:
+1. Set `VITE_API_BASE_URL=https://<your-api-domain>/api/v1` during `vite build`.
+2. Replace `http://localhost:5000/*` in `manifest.json` `host_permissions` with `https://<your-api-domain>/*`.
+3. Replace `http://localhost:5000` in `manifest.json` `content_security_policy.extension_pages` `connect-src` with `https://<your-api-domain>`.
+4. Configure `CLIENT_EXTENSION_ORIGIN=chrome-extension://<published-extension-id>` on the backend.
 
 ---
 
-## 5. Verification Commands
+## 3. CORS Setup for Unpacked Extension Testing
+
+1. Build the extension bundle:
+   ```bash
+   npm run build:client
+   ```
+2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `client/dist`.
+3. Copy the generated Extension ID shown on the **Daily Cricket** card.
+4. Set `CLIENT_EXTENSION_ORIGIN` in your local ignored `server/.env` (no wildcards):
+   ```env
+   CLIENT_EXTENSION_ORIGIN=chrome-extension://<YOUR_UNPACKED_EXTENSION_ID>
+   ```
+5. Start the Express backend:
+   ```bash
+   npm run dev:server
+   ```
+
+---
+
+## 4. Verification Commands
 
 ```bash
 npm run verify:phase0
 npm run verify:phase1
 npm run verify:phase2
+npm run content:validate
+npm run schedule:validate
+npm run verify:phase3
+npm run verify:phase4
+npm run verify:phase5
+npm run build:client
 ```
-
-- **`verify:phase0`:** JS syntax, package manifest hygiene, `client/dist` MV3/icons/relative paths/zero sourcemaps, and live `/health` check.
-- **`verify:phase1`:** Client JS syntax, prohibited network/storage/secret scan, favicon & Phase 1 `client/dist` constraints.
-- **`verify:phase2`:** Server & script syntax, `parseEnv` validation, `Player`/`DailyPuzzle`/`GameSession` schema validation, live `/health` & `/health/ready` (`503`), `X-Request-Id`, `429` rate-limiter + `Retry-After`, safe 5xx error handler, and `seed:dev` missing-URI guard.
-  - **MongoDB Integration Verification:** When `MONGODB_URI` is supplied in the environment, `verify:phase2` also connects to a uniquely named temporary verification database, syncs indexes, proves unique `challengeDate` and `{ installationIdHash, challengeDate, mode }` constraints, runs `seedDevData()` twice for idempotency, and drops only that temporary verification database. If `MONGODB_URI` is unset, that integration step is explicitly reported as pending.
 
 ---
 
-## 6. Chrome Extension Manual Checklist
+## 5. Manual Chrome Extension Verification Checklist
 
-Automated CLI checks cannot open `chrome://extensions` or inspect Chrome's native Side Panel host UI. After `npm run build:client`:
+Desktop Chrome extension-host behavior cannot be executed from CLI tools. Complete these manual checks in Google Chrome:
 
-- [ ] Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `client/dist`.
-- [ ] Confirm **Daily Cricket (`0.1.0`)** loads with zero unexpected permission warnings and no console errors.
-- [ ] Click the **Daily Cricket** toolbar icon to open the native **Side Panel** and verify **Today**, **Archive**, and **Stats** views render cleanly.
+- [ ] Load unpacked `client/dist` in `chrome://extensions` and configure `CLIENT_EXTENSION_ORIGIN=chrome-extension://<ID>` in `server/.env`.
+- [ ] Verify zero extension errors on `chrome://extensions` and zero CSP or CORS errors in the Side Panel DevTools console.
+- [ ] Click the **Daily Cricket** toolbar icon and confirm the native Side Panel loads today's challenge from `http://localhost:5000/api/v1/games/daily/start`.
+- [ ] Submit a wrong guess, close and reopen the Side Panel (or restart Chrome), and verify `chrome.storage.local` restores progress and reconciles with the server.
+- [ ] Inspect the **Network** tab while the session is `playing` and confirm no canonical player name, aliases, sources, or hidden clues appear in responses.
+- [ ] Stop the backend temporarily, submit a guess to confirm input + `requestId` preservation, then restart the backend and click **Retry guess** to confirm idempotent completion without losing an extra attempt.

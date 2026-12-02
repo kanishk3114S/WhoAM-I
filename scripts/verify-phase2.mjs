@@ -15,6 +15,12 @@ const requireFromServer = createRequire(pathToFileURL(path.join(SERVER_DIR, 'pac
 
 const express = (await import(pathToFileURL(requireFromServer.resolve('express')).href)).default;
 const mongoose = (await import(pathToFileURL(requireFromServer.resolve('mongoose')).href)).default;
+const dotenv = requireFromServer('dotenv');
+
+const serverEnvPath = path.join(SERVER_DIR, '.env');
+if (fs.existsSync(serverEnvPath)) {
+  dotenv.config({ path: serverEnvPath });
+}
 
 const { parseEnv } = await import(
   pathToFileURL(path.join(ROOT_DIR, 'server/src/config/env.js')).href

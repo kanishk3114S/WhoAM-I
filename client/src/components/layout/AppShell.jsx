@@ -1,6 +1,7 @@
 import { Badge } from '../ui/Badge.jsx';
 import {
   AlertIcon,
+  CheckIcon,
   CloseIcon,
   CricketBallIcon,
   InfoIcon,
@@ -13,14 +14,54 @@ const NAV_ITEMS = [
   { id: 'stats', label: 'Stats' },
 ];
 
+function StatusIndicator({ phase, isSyncing, hasError, sessionStatus }) {
+  if (isSyncing || phase === 'loading') {
+    return (
+      <Badge tone="neutral">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="dc-spinner" aria-hidden="true" />
+          <span>Syncing</span>
+        </span>
+      </Badge>
+    );
+  }
+  if (phase === 'config_error' || phase === 'error' || hasError) {
+    return (
+      <Badge tone="error" icon={<WifiOffIcon className="w-3 h-3" />}>
+        Offline
+      </Badge>
+    );
+  }
+  if (phase === 'unavailable') {
+    return (
+      <Badge tone="warning" icon={<AlertIcon className="w-3 h-3" />}>
+        Pending
+      </Badge>
+    );
+  }
+  if (sessionStatus === 'won') {
+    return (
+      <Badge tone="success" icon={<CheckIcon className="w-3 h-3" />}>
+        Solved
+      </Badge>
+    );
+  }
+  return (
+    <Badge tone="accent" icon={<CheckIcon className="w-3 h-3" />}>
+      Live
+    </Badge>
+  );
+}
+
 export function AppShell({
   activeTab,
   onSelectTab,
-  challengeNumber,
   challengeDateLabel,
+  statusProps,
   notice,
   onDismissNotice,
-  liveMessage,
+  politeAnnouncement,
+  assertiveAnnouncement,
   children,
 }) {
   return (
@@ -50,23 +91,11 @@ export function AppShell({
               </div>
 
               <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-sm font-semibold tracking-tight leading-tight">
-                    Daily Cricket
-                  </h1>
-                  <span
-                    className="tabular-nums text-[11px] font-medium px-1.5 py-0.5 rounded border"
-                    style={{
-                      backgroundColor: 'var(--dc-bg-surface)',
-                      borderColor: 'var(--dc-border-subtle)',
-                      color: 'var(--dc-accent-text)',
-                    }}
-                  >
-                    Challenge #{challengeNumber}
-                  </span>
-                </div>
+                <h1 className="text-sm font-semibold tracking-tight leading-tight m-0">
+                  Daily Cricket
+                </h1>
                 <p
-                  className="text-[11px] leading-tight mt-0.5 truncate"
+                  className="text-[11px] leading-tight mt-0.5 truncate m-0"
                   style={{ color: 'var(--dc-text-muted)' }}
                 >
                   {challengeDateLabel}
@@ -75,13 +104,7 @@ export function AppShell({
             </div>
 
             <div className="shrink-0">
-              <Badge
-                tone="neutral"
-                icon={<WifiOffIcon className="w-3 h-3" />}
-                className="text-[10px]"
-              >
-                Demo Shell
-              </Badge>
+              <StatusIndicator {...statusProps} />
             </div>
           </div>
 
@@ -123,38 +146,28 @@ export function AppShell({
           </nav>
         </header>
 
-        {/* Shared accessible live region for validation, navigation, and Phase 2+ notices */}
+        {/* Shared polite live region + assertive region for critical errors */}
         <div role="status" aria-live="polite" aria-atomic="true">
-          {notice ? (
+          {notice && notice.priority !== 'assertive' ? (
             <div
               className="rounded-lg border px-3 py-2 flex items-start justify-between gap-2 text-xs"
               style={
-                notice.tone === 'error'
+                notice.tone === 'warning'
                   ? {
-                      backgroundColor: 'var(--dc-error-bg)',
-                      borderColor: 'var(--dc-error-border)',
-                      color: 'var(--dc-error-text)',
+                      backgroundColor: 'var(--dc-warning-bg)',
+                      borderColor: 'var(--dc-warning-border)',
+                      color: 'var(--dc-warning-text)',
                     }
-                  : notice.tone === 'warning'
-                    ? {
-                        backgroundColor: 'var(--dc-warning-bg)',
-                        borderColor: 'var(--dc-warning-border)',
-                        color: 'var(--dc-warning-text)',
-                      }
-                    : {
-                        backgroundColor: 'var(--dc-accent-soft)',
-                        borderColor: 'var(--dc-border-pitch)',
-                        color: 'var(--dc-text-primary)',
-                      }
+                  : {
+                      backgroundColor: 'var(--dc-accent-soft)',
+                      borderColor: 'var(--dc-border-pitch)',
+                      color: 'var(--dc-text-primary)',
+                    }
               }
             >
               <div className="flex items-start gap-2 min-w-0">
                 <span className="mt-0.5 shrink-0">
-                  {notice.tone === 'error' || notice.tone === 'warning' ? (
-                    <AlertIcon className="w-3.5 h-3.5" />
-                  ) : (
-                    <InfoIcon className="w-3.5 h-3.5" />
-                  )}
+                  <InfoIcon className="w-3.5 h-3.5" />
                 </span>
                 <p className="m-0 leading-snug break-words">{notice.text}</p>
               </div>
@@ -169,8 +182,12 @@ export function AppShell({
               </button>
             </div>
           ) : (
-            <span className="sr-only">{liveMessage}</span>
+            <span className="sr-only">{politeAnnouncement}</span>
           )}
+        </div>
+
+        <div role="alert" aria-live="assertive" aria-atomic="true" className="sr-only">
+          {assertiveAnnouncement}
         </div>
 
         <main className="flex-1 flex flex-col gap-3 min-w-0">{children}</main>
@@ -182,8 +199,8 @@ export function AppShell({
             color: 'var(--dc-text-muted)',
           }}
         >
-          <span>Phase 1 UI Shell · Local preview only</span>
-          <span className="tabular-nums">MV3 · v0.1.0</span>
+          <span>One cricketer · Three clues · Three guesses</span>
+          <span className="tabular-nums">v0.1.0</span>
         </footer>
       </div>
     </div>

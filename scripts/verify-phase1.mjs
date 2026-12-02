@@ -42,13 +42,17 @@ function runCommand(command, args, cwd) {
 }
 
 function checkJsSyntax() {
-  logStep('1. Checking JS syntax on client config, service worker, and mock modules...');
+  logStep('1. Checking JS syntax on client config, service worker, utils, and services...');
   const jsFiles = [
     'client/vite.config.js',
     'client/public/service-worker.js',
-    'client/src/features/today/todayMock.js',
-    'client/src/features/archive/archiveMock.js',
-    'client/src/features/stats/statsMock.js',
+    'client/src/config/env.js',
+    'client/src/utils/format-date.js',
+    'client/src/services/api-error.js',
+    'client/src/services/api-client.js',
+    'client/src/services/daily-game.api.js',
+    'client/src/services/storage.service.js',
+    'client/src/services/installation.service.js',
     'scripts/verify-phase1.mjs',
   ];
   for (const rel of jsFiles) {
@@ -58,18 +62,18 @@ function checkJsSyntax() {
 }
 
 function checkSourceConstraints() {
-  logStep('2. Scanning client source for prohibited Phase 1 network/storage/secret patterns...');
-  const prohibitedPatterns = [
-    { name: 'fetch() call', regex: /\bfetch\s*\(/ },
+  logStep('2. Scanning client source for prohibited network/storage/secret patterns...');
+  const alwaysProhibited = [
     { name: 'XMLHttpRequest', regex: /\bXMLHttpRequest\b/ },
     { name: 'axios import/call', regex: /\baxios\b/ },
-    { name: 'chrome.storage usage', regex: /\bchrome\.storage\b/ },
     { name: 'dangerouslySetInnerHTML', regex: /\bdangerouslySetInnerHTML\b/ },
+    { name: 'innerHTML', regex: /\.innerHTML\b/ },
+    { name: 'eval()', regex: /\beval\s*\(/ },
+    { name: 'localStorage', regex: /\blocalStorage\b/ },
     { name: 'MONGODB_URI', regex: /\bMONGODB_URI\b/ },
     { name: 'CRICKETDATA_API_KEY', regex: /\bCRICKETDATA_API_KEY\b/ },
     { name: 'SPORTMONKS_API_TOKEN', regex: /\bSPORTMONKS_API_TOKEN\b/ },
-    { name: 'VITE_ env usage', regex: /\bVITE_[A-Z0-9_]+\b/ },
-    { name: 'remote http/https URL in client source', regex: /https?:\/\//i },
+    { name: 'cricket provider domain', regex: /cricapi\.com|cricketdata\.org|sportmonks\.com|cricsheet\.org/i },
   ];
 
   const sourceFiles = [
@@ -79,19 +83,39 @@ function checkSourceConstraints() {
 
   for (const file of sourceFiles) {
     const content = fs.readFileSync(file, 'utf8');
-    const rel = path.relative(ROOT_DIR, file);
-    for (const rule of prohibitedPatterns) {
+    const rel = path.relative(ROOT_DIR, file).replace(/\\/g, '/');
+
+    for (const rule of alwaysProhibited) {
+      assert.ok(!rule.regex.test(content), `Prohibited pattern (${rule.name}) found in ${rel}`);
+    }
+
+    if (rel !== 'client/src/services/api-client.js') {
+      assert.ok(!/\bfetch\s*\(/.test(content), `Direct fetch() is forbidden outside api-client.js (${rel})`);
+    }
+
+    if (rel !== 'client/src/services/storage.service.js') {
+      assert.ok(!/\bchrome\.storage\b/.test(content), `chrome.storage is forbidden outside storage.service.js (${rel})`);
+    }
+
+    const viteMatches = content.match(/\bVITE_[A-Z0-9_]+\b/g) || [];
+    for (const v of viteMatches) {
+      assert.equal(v, 'VITE_API_BASE_URL', `Unexpected VITE_ variable "${v}" in ${rel}`);
+    }
+
+    const httpMatches = content.match(/https?:\/\/[^\s'"`)]+/gi) || [];
+    for (const url of httpMatches) {
       assert.ok(
-        !rule.regex.test(content),
-        `Prohibited pattern (${rule.name}) found in ${rel}`
+        rel === 'client/src/config/env.js' && url === 'http://localhost:5000/api/v1',
+        `Unexpected remote/HTTP URL "${url}" in ${rel}`
       );
     }
   }
+
   console.log(`Source scan clean (${sourceFiles.length} files).`);
 }
 
 function checkBuildAndDist() {
-  logStep('3. Building client production bundle and verifying Phase 1 dist output...');
+  logStep('3. Building client production bundle and verifying dist security constraints...');
   runCommand(NPM_CMD, ['run', 'build'], CLIENT_DIR);
 
   const distFiles = walkFiles(CLIENT_DIST);
@@ -112,26 +136,32 @@ function checkBuildAndDist() {
   );
   assert.equal(manifest.manifest_version, 3);
   assert.deepEqual([...(manifest.permissions || [])].sort(), ['sidePanel', 'storage']);
-  assert.ok(!manifest.host_permissions || manifest.host_permissions.length === 0);
+  assert.deepEqual(manifest.host_permissions, ['http://localhost:5000/*']);
+  assert.match(
+    manifest.content_security_policy?.extension_pages || '',
+    /connect-src 'self' http:\/\/localhost:5000\b/
+  );
   assert.ok(!manifest.content_scripts || manifest.content_scripts.length === 0);
 
-  // Confirm built JS/CSS does not reference chrome.storage or server secret names
   for (const file of distFiles) {
     if (file.endsWith('.js') || file.endsWith('.css')) {
       const content = fs.readFileSync(file, 'utf8');
-      assert.ok(!/\bMONGODB_URI\b|\bCRICKETDATA_API_KEY\b|\bSPORTMONKS_API_TOKEN\b/.test(content));
-      assert.ok(!/\bchrome\.storage\b/.test(content), 'Built bundle must not call chrome.storage in Phase 1');
+      assert.ok(
+        !/\bMONGODB_URI\b|\bCRICKETDATA_API_KEY\b|\bSPORTMONKS_API_TOKEN\b|sportmonks\.com|cricapi\.com/i.test(
+          content
+        )
+      );
     }
   }
 
-  console.log('Phase 1 dist checks passed.');
+  console.log('Client dist checks passed.');
 }
 
 function main() {
   checkJsSyntax();
   checkSourceConstraints();
   checkBuildAndDist();
-  console.log('\n[verify:phase1] All automated Phase 1 checks passed.');
+  console.log('\n[verify:phase1] All automated client shell & security checks passed.');
 }
 
 main();

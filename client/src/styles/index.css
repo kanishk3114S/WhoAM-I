@@ -26,7 +26,6 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* Scorecard subtle seam/pitch stripe */
 .dc-pitch-rule {
   height: 2px;
   background: linear-gradient(
@@ -37,13 +36,11 @@ body,
   );
 }
 
-/* Accessible keyboard focus indicator */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: none;
   box-shadow: var(--dc-focus-ring);
 }
 
-/* Surface & border utility helpers backed by design tokens */
 .dc-surface {
   background-color: var(--dc-bg-surface);
   border: 1px solid var(--dc-border-subtle);
@@ -57,6 +54,58 @@ body,
   border-radius: var(--dc-radius-md);
 }
 
+@keyframes dc-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dc-gentle-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes dc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dc-clue-enter {
+  animation: dc-fade-rise 200ms ease-out both;
+}
+
+.dc-reveal-enter {
+  animation: dc-fade-rise 240ms ease-out both;
+}
+
+.dc-error-nudge {
+  animation: dc-gentle-shake 220ms ease-in-out;
+}
+
+.dc-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: dc-spin 700ms linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -65,5 +114,12 @@ body,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .dc-clue-enter,
+  .dc-reveal-enter,
+  .dc-error-nudge,
+  .dc-spinner {
+    animation: none !important;
   }
 }

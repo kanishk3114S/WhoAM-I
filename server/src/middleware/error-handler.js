@@ -39,9 +39,10 @@ export function errorHandler(err, req, res, _next) {
     Number.isInteger(err?.statusCode) && err.statusCode >= 400 && err.statusCode < 600
       ? err.statusCode
       : 500;
+  const errorCode = err?.code || 'INTERNAL_ERROR';
 
   console.error(
-    `[error] [${requestId || 'no-request-id'}] ${req.method} ${req.originalUrl}: ${
+    `[error] [${requestId || 'no-request-id'}] ${req.method} ${req.originalUrl} (${errorCode}): ${
       err?.message || 'Unexpected error'
     }`
   );
@@ -55,7 +56,7 @@ export function errorHandler(err, req, res, _next) {
 
   res.status(statusCode).json({
     error: {
-      code: err?.code || 'INTERNAL_ERROR',
+      code: errorCode,
       message: safeMessage,
       requestId,
     },

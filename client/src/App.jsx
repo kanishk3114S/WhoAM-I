@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AppShell } from './components/layout/AppShell.jsx';
 import { ArchiveView } from './features/archive/ArchiveView.jsx';
 import { StatsView } from './features/stats/StatsView.jsx';
 import { TodayView } from './features/today/TodayView.jsx';
-import { TODAY_MOCK_CHALLENGE } from './features/today/todayMock.js';
+import { useDailyGame } from './features/today/useDailyGame.js';
+import { formatChallengeDate } from './utils/format-date.js';
 
 const TAB_LABELS = {
   today: 'Today',
@@ -14,31 +15,52 @@ const TAB_LABELS = {
 export default function App() {
   const [activeTab, setActiveTab] = useState('today');
   const [notice, setNotice] = useState(null);
-  const [liveMessage, setLiveMessage] = useState('');
+  const [politeAnnouncement, setPoliteAnnouncement] = useState('');
+  const [assertiveAnnouncement, setAssertiveAnnouncement] = useState('');
+
+  const handleAnnounce = useCallback((nextNotice) => {
+    if (!nextNotice?.text) return;
+    if (nextNotice.priority === 'assertive') {
+      setAssertiveAnnouncement(nextNotice.text);
+    } else {
+      setPoliteAnnouncement(nextNotice.text);
+    }
+  }, []);
+
+  const game = useDailyGame({ onAnnounce: handleAnnounce });
 
   function handleSelectTab(tabId) {
     setActiveTab(tabId);
     setNotice(null);
-    setLiveMessage(`Switched to ${TAB_LABELS[tabId]} view.`);
+    setPoliteAnnouncement(`Switched to ${TAB_LABELS[tabId]} view.`);
   }
 
-  function handleAnnounce(nextNotice) {
-    setNotice(nextNotice);
-    setLiveMessage(nextNotice.text);
-  }
+  const challengeDateLabel =
+    formatChallengeDate(game.session?.challengeDate) ||
+    (game.phase === 'loading'
+      ? "Loading today's challenge..."
+      : game.phase === 'unavailable'
+        ? 'Today · IST'
+        : 'Daily Challenge · IST');
 
   return (
     <AppShell
       activeTab={activeTab}
       onSelectTab={handleSelectTab}
-      challengeNumber={TODAY_MOCK_CHALLENGE.challengeNumber}
-      challengeDateLabel={TODAY_MOCK_CHALLENGE.challengeDateLabel}
+      challengeDateLabel={challengeDateLabel}
+      statusProps={{
+        phase: game.phase,
+        isSyncing: game.isSyncing,
+        hasError: Boolean(game.loadError),
+        sessionStatus: game.session?.status,
+      }}
       notice={notice}
       onDismissNotice={() => setNotice(null)}
-      liveMessage={liveMessage}
+      politeAnnouncement={politeAnnouncement}
+      assertiveAnnouncement={assertiveAnnouncement}
     >
-      {activeTab === 'today' ? <TodayView onAnnounce={handleAnnounce} /> : null}
-      {activeTab === 'archive' ? <ArchiveView onAnnounce={handleAnnounce} /> : null}
+      {activeTab === 'today' ? <TodayView game={game} /> : null}
+      {activeTab === 'archive' ? <ArchiveView /> : null}
       {activeTab === 'stats' ? <StatsView /> : null}
     </AppShell>
   );

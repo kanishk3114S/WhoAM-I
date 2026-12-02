@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Badge } from '../../components/ui/Badge.jsx';
 import {
   AlertIcon,
@@ -6,80 +6,305 @@ import {
   CricketBallIcon,
   InfoIcon,
   LockIcon,
+  ReplayIcon,
 } from '../../components/ui/Icons.jsx';
-import { TODAY_MOCK_CHALLENGE } from './todayMock.js';
 
-const PREVIEW_STATES = [
-  { id: 'none', label: 'Hide' },
-  { id: 'submitting', label: 'Submitting' },
-  { id: 'loading', label: 'Loading' },
-  { id: 'empty', label: 'Empty Schedule' },
-  { id: 'error', label: 'API Error' },
+const LOCKED_CLUE_SLOTS = [
+  { order: 2, difficulty: 'Medium' },
+  { order: 3, difficulty: 'Easy' },
 ];
 
-export function TodayView({ onAnnounce }) {
-  const [guess, setGuess] = useState('');
-  const [inlineError, setInlineError] = useState('');
-  const [localFeedback, setLocalFeedback] = useState('');
-  const [demoPreview, setDemoPreview] = useState('none');
+function formatDifficulty(difficulty) {
+  if (!difficulty) return '';
+  return difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
+}
+
+export function TodayView({ game }) {
   const inputRef = useRef(null);
+  const resultHeadingRef = useRef(null);
+  const retryButtonRef = useRef(null);
 
-  const challenge = TODAY_MOCK_CHALLENGE;
+  const {
+    phase,
+    isSyncing,
+    isSubmitting,
+    session,
+    guess,
+    inlineFeedback,
+    pendingRetry,
+    loadError,
+    storageWarning,
+    updateGuessInput,
+    submitGuess,
+    retryPendingGuess,
+    refreshDailyGame,
+  } = game;
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const trimmed = guess.trim();
-
-    if (!trimmed) {
-      const msg = "Please enter a cricketer's name before submitting.";
-      setInlineError(msg);
-      setLocalFeedback('');
-      onAnnounce({ tone: 'error', text: msg });
-      inputRef.current?.focus();
-      return;
-    }
-
-    setInlineError('');
-    const msg = `Preview shell: answer validation is not connected yet. "${trimmed}" was preserved and no attempt was consumed.`;
-    setLocalFeedback(msg);
-    onAnnounce({ tone: 'info', text: msg });
+  function focusInput() {
+    requestAnimationFrame(() => inputRef.current?.focus());
   }
+
+  function focusResultHeading() {
+    requestAnimationFrame(() => resultHeadingRef.current?.focus());
+  }
+
+  function focusRetryButton() {
+    requestAnimationFrame(() => retryButtonRef.current?.focus());
+  }
+
+  function handleFormSubmit(event) {
+    event.preventDefault();
+    void submitGuess({
+      onEmptyValidation: focusInput,
+      onAfterIncorrect: focusInput,
+      onAfterComplete: focusResultHeading,
+      onAfterRetryableError: focusRetryButton,
+    });
+  }
+
+  if (phase === 'config_error') {
+    return (
+      <section aria-labelledby="config-error-heading" className="dc-surface p-4 flex flex-col gap-2">
+        <div className="flex items-center gap-2" style={{ color: 'var(--dc-error-text)' }}>
+          <AlertIcon className="w-4 h-4 shrink-0" />
+          <h2 id="config-error-heading" className="text-sm font-semibold m-0">
+            Configuration Error
+          </h2>
+        </div>
+        <p className="text-xs m-0 leading-relaxed" style={{ color: 'var(--dc-text-secondary)' }}>
+          {loadError}
+        </p>
+      </section>
+    );
+  }
+
+  if (phase === 'loading' && !session) {
+    return (
+      <section
+        aria-label="Loading today's challenge"
+        aria-busy="true"
+        className="dc-surface p-4 flex flex-col gap-3"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="space-y-1.5 flex-1">
+            <div
+              className="h-3 w-28 rounded"
+              style={{ backgroundColor: 'var(--dc-bg-surface-elevated)' }}
+            />
+            <div
+              className="h-5 w-36 rounded"
+              style={{ backgroundColor: 'var(--dc-bg-surface-elevated)' }}
+            />
+          </div>
+          <Badge tone="neutral">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="dc-spinner" aria-hidden="true" />
+              <span>Loading</span>
+            </span>
+          </Badge>
+        </div>
+        <div
+          className="h-20 w-full rounded-lg border"
+          style={{
+            backgroundColor: 'var(--dc-bg-surface-inset)',
+            borderColor: 'var(--dc-border-subtle)',
+          }}
+        />
+        <div
+          className="h-12 w-full rounded-lg border border-dashed"
+          style={{
+            backgroundColor: 'var(--dc-bg-surface-inset)',
+            borderColor: 'var(--dc-border-subtle)',
+          }}
+        />
+      </section>
+    );
+  }
+
+  if (phase === 'unavailable') {
+    return (
+      <section
+        aria-labelledby="unavailable-heading"
+        className="dc-surface p-4 flex flex-col gap-3"
+      >
+        <div className="flex items-start gap-2.5">
+          <span style={{ color: 'var(--dc-warning-text)' }} className="mt-0.5 shrink-0">
+            <CricketBallIcon className="w-4 h-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id="unavailable-heading" className="text-sm font-semibold m-0">
+              Challenge Being Prepared
+            </h2>
+            <p
+              className="text-xs m-0 mt-1 leading-relaxed"
+              style={{ color: 'var(--dc-text-secondary)' }}
+            >
+              {loadError || "Today's challenge is being prepared. Please check again soon."}
+            </p>
+          </div>
+        </div>
+        <div>
+          <button
+            ref={retryButtonRef}
+            type="button"
+            onClick={() => void refreshDailyGame()}
+            disabled={isSyncing}
+            className="px-3 py-1.5 rounded-md border text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+            style={{
+              backgroundColor: 'var(--dc-bg-surface-elevated)',
+              borderColor: 'var(--dc-border-strong)',
+              color: 'var(--dc-text-primary)',
+            }}
+          >
+            <ReplayIcon className="w-3.5 h-3.5" />
+            <span>{isSyncing ? 'Checking...' : 'Check again'}</span>
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  if (phase === 'error' && !session) {
+    return (
+      <section aria-labelledby="load-error-heading" className="dc-surface p-4 flex flex-col gap-3">
+        <div className="flex items-start gap-2.5">
+          <span style={{ color: 'var(--dc-error-text)' }} className="mt-0.5 shrink-0">
+            <AlertIcon className="w-4 h-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id="load-error-heading" className="text-sm font-semibold m-0">
+              Unable to Connect
+            </h2>
+            <p
+              className="text-xs m-0 mt-1 leading-relaxed"
+              style={{ color: 'var(--dc-text-secondary)' }}
+            >
+              {loadError || 'Unable to reach the Daily Cricket API.'}
+            </p>
+          </div>
+        </div>
+        <div>
+          <button
+            ref={retryButtonRef}
+            type="button"
+            onClick={() => void refreshDailyGame()}
+            disabled={isSyncing}
+            className="px-3 py-1.5 rounded-md border text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+            style={{
+              backgroundColor: 'var(--dc-accent-soft)',
+              borderColor: 'var(--dc-border-pitch)',
+              color: 'var(--dc-accent-text)',
+            }}
+          >
+            <ReplayIcon className="w-3.5 h-3.5" />
+            <span>{isSyncing ? 'Connecting...' : 'Retry connection'}</span>
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  if (!session) {
+    return null;
+  }
+
+  const isCompleted = session.status === 'won' || session.status === 'lost';
+  const isExpired = session.status === 'expired';
+  const isPlaying = session.status === 'playing';
+  const unlockedCount = isCompleted ? 3 : session.unlockedClues || 1;
+  const cluesByOrder = new Map((session.clues || []).map((c) => [c.order, c]));
+  const formDisabled = !isPlaying || isSubmitting || isSyncing || Boolean(loadError);
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Challenge prompt + 3-step clue progress */}
+      {storageWarning ? (
+        <div
+          className="rounded-lg border px-3 py-2 text-xs flex items-start gap-2"
+          style={{
+            backgroundColor: 'var(--dc-warning-bg)',
+            borderColor: 'var(--dc-warning-border)',
+            color: 'var(--dc-warning-text)',
+          }}
+        >
+          <InfoIcon className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+          <p className="m-0 leading-snug">{storageWarning}</p>
+        </div>
+      ) : null}
+
+      {loadError && session ? (
+        <div
+          className="rounded-lg border px-3 py-2.5 text-xs flex flex-col gap-2"
+          style={{
+            backgroundColor: 'var(--dc-error-bg)',
+            borderColor: 'var(--dc-error-border)',
+            color: 'var(--dc-error-text)',
+          }}
+        >
+          <div className="flex items-start gap-2">
+            <AlertIcon className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+            <p className="m-0 leading-snug">
+              {loadError} Showing your last cached state until connection returns.
+            </p>
+          </div>
+          <div>
+            <button
+              ref={retryButtonRef}
+              type="button"
+              onClick={() => void refreshDailyGame()}
+              disabled={isSyncing}
+              className="px-2.5 py-1 rounded border text-[11px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--dc-bg-surface)',
+                borderColor: 'var(--dc-error-border)',
+                color: 'var(--dc-text-primary)',
+              }}
+            >
+              <ReplayIcon className="w-3 h-3" />
+              <span>{isSyncing ? 'Reconnecting...' : 'Retry connection'}</span>
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       <section aria-labelledby="today-heading" className="dc-surface p-3.5 flex flex-col gap-3">
         <div className="flex items-start justify-between gap-2 flex-wrap">
           <div className="min-w-0">
             <p
-              className="text-[11px] font-medium uppercase tracking-wider"
+              className="text-[11px] font-medium uppercase tracking-wider m-0"
               style={{ color: 'var(--dc-accent-text)' }}
             >
               Daily Mystery Cricketer
             </p>
-            <h2 id="today-heading" className="text-base font-semibold tracking-tight mt-0.5">
+            <h2 id="today-heading" className="text-base font-semibold tracking-tight m-0 mt-0.5">
               Who am I?
             </h2>
           </div>
 
-          <Badge tone="accent" className="tabular-nums">
-            {challenge.attemptsRemaining} of {challenge.maxAttempts} attempts left
-          </Badge>
+          {isPlaying ? (
+            <Badge tone="accent" className="tabular-nums">
+              {session.attemptsRemaining} of 3 attempts left
+            </Badge>
+          ) : session.status === 'won' ? (
+            <Badge tone="success" icon={<CheckIcon className="w-3 h-3" />} className="tabular-nums">
+              Solved in {session.attemptsUsed}/3
+            </Badge>
+          ) : (
+            <Badge tone="error" className="tabular-nums">
+              {isExpired ? 'Challenge Ended' : '0 of 3 left'}
+            </Badge>
+          )}
         </div>
 
-        {/* 3-step clue progress indicator */}
-        <ol
-          aria-label="Clue progression"
-          className="grid grid-cols-3 gap-1.5"
-        >
+        {/* 3-step clue progression */}
+        <ol aria-label="Clue progression" className="grid grid-cols-3 gap-1.5 list-none p-0 m-0">
           {[1, 2, 3].map((step) => {
-            const isUnlocked = step <= challenge.unlockedClues;
+            const unlocked = step <= unlockedCount && cluesByOrder.has(step);
             return (
               <li
                 key={step}
                 className="rounded-md border px-2 py-1.5 flex items-center justify-center gap-1.5 text-[11px] font-medium tabular-nums"
                 style={
-                  isUnlocked
+                  unlocked
                     ? {
                         backgroundColor: 'var(--dc-accent-soft)',
                         borderColor: 'var(--dc-border-pitch)',
@@ -92,7 +317,7 @@ export function TodayView({ onAnnounce }) {
                       }
                 }
               >
-                {isUnlocked ? (
+                {unlocked ? (
                   <CheckIcon className="w-3 h-3 shrink-0" />
                 ) : (
                   <LockIcon className="w-3 h-3 shrink-0" />
@@ -103,284 +328,240 @@ export function TodayView({ onAnnounce }) {
           })}
         </ol>
 
-        {/* Clue cards: 1 unlocked, 2 genuinely locked */}
+        {/* Server-delivered clues & genuinely locked slots */}
         <div className="flex flex-col gap-2">
-          <article
-            aria-label="Clue 1"
-            className="rounded-lg border p-3 flex flex-col gap-1.5"
-            style={{
-              backgroundColor: 'var(--dc-bg-surface-elevated)',
-              borderColor: 'var(--dc-border-pitch)',
-            }}
-          >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span
-                className="text-[11px] font-semibold uppercase tracking-wider"
-                style={{ color: 'var(--dc-accent-text)' }}
-              >
-                Clue {challenge.clueOne.order} · {challenge.clueOne.difficulty}
-              </span>
-              <span className="text-[11px]" style={{ color: 'var(--dc-text-muted)' }}>
-                {challenge.clueOne.category}
-              </span>
-            </div>
-            <p className="text-sm leading-relaxed m-0" style={{ color: 'var(--dc-text-primary)' }}>
-              {challenge.clueOne.text}
-            </p>
-          </article>
+          {[1, 2, 3].map((order) => {
+            const clue = cluesByOrder.get(order);
+            if (clue) {
+              return (
+                <article
+                  key={order}
+                  aria-label={`Clue ${order}`}
+                  className="dc-clue-enter rounded-lg border p-3 flex flex-col gap-1.5"
+                  style={{
+                    backgroundColor: 'var(--dc-bg-surface-elevated)',
+                    borderColor: 'var(--dc-border-pitch)',
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span
+                      className="text-[11px] font-semibold uppercase tracking-wider"
+                      style={{ color: 'var(--dc-accent-text)' }}
+                    >
+                      Clue {clue.order} · {formatDifficulty(clue.difficulty)}
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed m-0" style={{ color: 'var(--dc-text-primary)' }}>
+                    {clue.text}
+                  </p>
+                </article>
+              );
+            }
 
-          {challenge.lockedClues.map((locked) => (
-            <article
-              key={locked.order}
-              aria-label={`Clue ${locked.order} locked`}
-              className="rounded-lg border border-dashed px-3 py-2.5 flex items-start gap-2.5"
-              style={{
-                backgroundColor: 'var(--dc-bg-surface-inset)',
-                borderColor: 'var(--dc-border-subtle)',
-                color: 'var(--dc-text-muted)',
-              }}
-            >
-              <LockIcon className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-              <div className="min-w-0">
-                <p className="text-[11px] font-medium m-0" style={{ color: 'var(--dc-text-secondary)' }}>
-                  Clue {locked.order} · {locked.difficulty} (Locked)
-                </p>
-                <p className="text-xs m-0 mt-0.5 leading-snug">{locked.placeholder}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Accessible Guess Form */}
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="pt-2 border-t flex flex-col gap-2"
-          style={{ borderColor: 'var(--dc-border-subtle)' }}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <label htmlFor="player-guess-input" className="text-xs font-medium">
-              Enter cricketer name
-            </label>
-            <span className="text-[11px] tabular-nums" style={{ color: 'var(--dc-text-muted)' }}>
-              3 attempts remaining
-            </span>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-2">
-            <input
-              ref={inputRef}
-              id="player-guess-input"
-              name="guess"
-              type="text"
-              autoComplete="off"
-              spellCheck="false"
-              placeholder="e.g. Full player name"
-              value={guess}
-              onChange={(event) => {
-                setGuess(event.target.value);
-                if (inlineError) {
-                  setInlineError('');
-                }
-              }}
-              aria-invalid={inlineError ? 'true' : 'false'}
-              aria-describedby={inlineError ? 'guess-input-error' : 'guess-input-helper'}
-              className="w-full min-w-0 flex-1 rounded-md border px-3 py-2 text-sm placeholder:opacity-60"
-              style={{
-                backgroundColor: 'var(--dc-bg-surface-inset)',
-                borderColor: inlineError ? 'var(--dc-error-border)' : 'var(--dc-border-strong)',
-                color: 'var(--dc-text-primary)',
-              }}
-            />
-            <button
-              type="submit"
-              className="rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer shrink-0 transition-colors"
-              style={{
-                backgroundColor: 'var(--dc-accent)',
-                color: '#042117',
-              }}
-            >
-              Check Guess
-            </button>
-          </div>
-
-          {inlineError ? (
-            <p
-              id="guess-input-error"
-              className="text-xs m-0 flex items-center gap-1.5"
-              style={{ color: 'var(--dc-error-text)' }}
-            >
-              <AlertIcon className="w-3.5 h-3.5 shrink-0" />
-              <span>{inlineError}</span>
-            </p>
-          ) : (
-            <p
-              id="guess-input-helper"
-              className="text-[11px] m-0 leading-snug"
-              style={{ color: 'var(--dc-text-muted)' }}
-            >
-              Local UI shell — server answer validation arrives in Phase 5.
-            </p>
-          )}
-
-          {localFeedback && !inlineError ? (
-            <p
-              className="text-xs m-0 rounded-md border px-2.5 py-2 flex items-start gap-2"
-              style={{
-                backgroundColor: 'var(--dc-bg-surface-inset)',
-                borderColor: 'var(--dc-border-pitch)',
-                color: 'var(--dc-text-secondary)',
-              }}
-            >
-              <InfoIcon className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-              <span>{localFeedback}</span>
-            </p>
-          ) : null}
-        </form>
-      </section>
-
-      {/* Compact, clearly-labelled UI State Preview (Demo Only) */}
-      <section aria-labelledby="preview-states-heading" className="dc-surface-inset p-3 flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <h3
-            id="preview-states-heading"
-            className="text-[11px] font-semibold uppercase tracking-wider m-0"
-            style={{ color: 'var(--dc-text-secondary)' }}
-          >
-            UI State Preview (Demo Only)
-          </h3>
-          <Badge tone="neutral">Non-live states</Badge>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Preview UI states">
-          {PREVIEW_STATES.map((state) => {
-            const active = demoPreview === state.id;
+            const lockedMeta = LOCKED_CLUE_SLOTS.find((slot) => slot.order === order);
             return (
-              <button
-                key={state.id}
-                type="button"
-                onClick={() => setDemoPreview(state.id)}
-                aria-pressed={active}
-                className="px-2 py-1 rounded text-[11px] font-medium border cursor-pointer"
-                style={
-                  active
-                    ? {
-                        backgroundColor: 'var(--dc-accent-soft)',
-                        borderColor: 'var(--dc-border-pitch)',
-                        color: 'var(--dc-accent-text)',
-                      }
-                    : {
-                        backgroundColor: 'var(--dc-bg-surface)',
-                        borderColor: 'var(--dc-border-subtle)',
-                        color: 'var(--dc-text-secondary)',
-                      }
-                }
+              <article
+                key={order}
+                aria-label={`Clue ${order} locked`}
+                className="rounded-lg border border-dashed px-3 py-2.5 flex items-start gap-2.5"
+                style={{
+                  backgroundColor: 'var(--dc-bg-surface-inset)',
+                  borderColor: 'var(--dc-border-subtle)',
+                  color: 'var(--dc-text-muted)',
+                }}
               >
-                {state.label}
-              </button>
+                <LockIcon className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                <div className="min-w-0">
+                  <p
+                    className="text-[11px] font-medium m-0"
+                    style={{ color: 'var(--dc-text-secondary)' }}
+                  >
+                    Clue {order} · {lockedMeta?.difficulty || ''} (Locked)
+                  </p>
+                  <p className="text-xs m-0 mt-0.5 leading-snug">
+                    Unlock the next clue after an incorrect guess.
+                  </p>
+                </div>
+              </article>
             );
           })}
         </div>
 
-        {demoPreview === 'submitting' ? (
-          <div
-            className="rounded-md border p-2.5 flex flex-col gap-2"
+        {/* Completed Reveal Card — strictly gated behind completed server status */}
+        {isCompleted && session.playerReveal ? (
+          <section
+            aria-labelledby="reveal-heading"
+            className="dc-reveal-enter rounded-lg border p-3.5 flex flex-col gap-2"
             style={{
-              backgroundColor: 'var(--dc-bg-surface)',
-              borderColor: 'var(--dc-border-subtle)',
+              backgroundColor:
+                session.status === 'won' ? 'var(--dc-success-bg)' : 'var(--dc-bg-surface-elevated)',
+              borderColor:
+                session.status === 'won' ? 'var(--dc-success-border)' : 'var(--dc-border-strong)',
             }}
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <h3
+                id="reveal-heading"
+                ref={resultHeadingRef}
+                tabIndex={-1}
+                className="text-xs font-semibold uppercase tracking-wider m-0 outline-none"
+                style={{
+                  color:
+                    session.status === 'won' ? 'var(--dc-success-text)' : 'var(--dc-text-secondary)',
+                }}
+              >
+                {session.status === 'won'
+                  ? `Solved in ${session.attemptsUsed} ${session.attemptsUsed === 1 ? 'attempt' : 'attempts'}`
+                  : 'Out of attempts (3/3)'}
+              </h3>
+              <span className="text-[11px]" style={{ color: 'var(--dc-text-muted)' }}>
+                {session.status === 'won' ? 'Official Daily Win' : 'Come back tomorrow'}
+              </span>
+            </div>
+
+            <div>
+              <p className="text-base font-semibold tracking-tight m-0">
+                {session.playerReveal.canonicalName}
+              </p>
+              <p className="text-xs m-0 mt-0.5" style={{ color: 'var(--dc-accent-text)' }}>
+                {session.playerReveal.country} · {session.playerReveal.role}
+              </p>
+              {session.playerReveal.profileSummary ? (
+                <p
+                  className="text-xs m-0 mt-1.5 leading-relaxed"
+                  style={{ color: 'var(--dc-text-secondary)' }}
+                >
+                  {session.playerReveal.profileSummary}
+                </p>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
+
+        {/* Active Guess Form */}
+        {isPlaying ? (
+          <form
+            onSubmit={handleFormSubmit}
+            noValidate
+            className="pt-2 border-t flex flex-col gap-2"
+            style={{ borderColor: 'var(--dc-border-subtle)' }}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-medium" style={{ color: 'var(--dc-text-secondary)' }}>
-                Demo: In-flight submit button styling
+              <label htmlFor="player-guess-input" className="text-xs font-medium">
+                Enter cricketer name
+              </label>
+              <span className="text-[11px] tabular-nums" style={{ color: 'var(--dc-text-muted)' }}>
+                {session.attemptsRemaining}{' '}
+                {session.attemptsRemaining === 1 ? 'attempt' : 'attempts'} remaining
               </span>
-              <Badge tone="accent">UI Preview</Badge>
             </div>
-            <button
-              type="button"
-              disabled
-              className="w-full sm:w-auto rounded-md px-3.5 py-2 text-xs font-semibold opacity-60 cursor-not-allowed"
-              style={{
-                backgroundColor: 'var(--dc-accent)',
-                color: '#042117',
-              }}
-            >
-              Checking guess...
-            </button>
-          </div>
-        ) : null}
 
-        {demoPreview === 'loading' ? (
-          <div
-            className="rounded-md border p-3 flex flex-col gap-2"
-            style={{
-              backgroundColor: 'var(--dc-bg-surface)',
-              borderColor: 'var(--dc-border-subtle)',
-            }}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium" style={{ color: 'var(--dc-text-secondary)' }}>
-                Loading today&apos;s puzzle...
-              </span>
-              <Badge tone="neutral">UI Preview</Badge>
-            </div>
-            <div className="space-y-1.5" aria-hidden="true">
-              <div
-                className="h-3 w-2/3 rounded"
-                style={{ backgroundColor: 'var(--dc-bg-surface-elevated)' }}
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                ref={inputRef}
+                id="player-guess-input"
+                name="guess"
+                type="text"
+                autoComplete="off"
+                spellCheck="false"
+                disabled={formDisabled}
+                placeholder="e.g. Full player name"
+                value={guess}
+                onChange={(event) => updateGuessInput(event.target.value)}
+                aria-invalid={inlineFeedback?.tone === 'error' ? 'true' : 'false'}
+                aria-describedby={inlineFeedback ? 'guess-input-feedback' : undefined}
+                className="w-full min-w-0 flex-1 rounded-md border px-3 py-2 text-sm placeholder:opacity-60 disabled:opacity-60"
+                style={{
+                  backgroundColor: 'var(--dc-bg-surface-inset)',
+                  borderColor:
+                    inlineFeedback?.tone === 'error'
+                      ? 'var(--dc-error-border)'
+                      : 'var(--dc-border-strong)',
+                  color: 'var(--dc-text-primary)',
+                }}
               />
+              <button
+                type="submit"
+                disabled={formDisabled}
+                className="rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+                style={{
+                  backgroundColor: 'var(--dc-accent)',
+                  color: '#042117',
+                }}
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="dc-spinner" aria-hidden="true" />
+                    <span>Checking...</span>
+                  </>
+                ) : (
+                  <span>Check guess</span>
+                )}
+              </button>
+            </div>
+
+            {inlineFeedback ? (
+              <p
+                id="guess-input-feedback"
+                className={`text-xs m-0 flex items-start gap-1.5 ${
+                  inlineFeedback.tone === 'error' ? 'dc-error-nudge' : ''
+                }`}
+                style={{
+                  color:
+                    inlineFeedback.tone === 'error'
+                      ? 'var(--dc-error-text)'
+                      : inlineFeedback.tone === 'warning'
+                        ? 'var(--dc-warning-text)'
+                        : 'var(--dc-text-secondary)',
+                }}
+              >
+                <span className="mt-0.5 shrink-0">
+                  {inlineFeedback.tone === 'error' || inlineFeedback.tone === 'warning' ? (
+                    <AlertIcon className="w-3.5 h-3.5" />
+                  ) : (
+                    <InfoIcon className="w-3.5 h-3.5" />
+                  )}
+                </span>
+                <span>{inlineFeedback.text}</span>
+              </p>
+            ) : null}
+
+            {pendingRetry ? (
               <div
-                className="h-3 w-full rounded"
-                style={{ backgroundColor: 'var(--dc-bg-surface-elevated)' }}
-              />
-            </div>
-          </div>
-        ) : null}
-
-        {demoPreview === 'empty' ? (
-          <div
-            className="rounded-md border p-3 flex items-start gap-2.5"
-            style={{
-              backgroundColor: 'var(--dc-bg-surface)',
-              borderColor: 'var(--dc-warning-border)',
-            }}
-          >
-            <CricketBallIcon className="w-4 h-4 mt-0.5 shrink-0" />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <p className="text-xs font-medium m-0" style={{ color: 'var(--dc-warning-text)' }}>
-                  Empty Schedule State
-                </p>
-                <Badge tone="warning">UI Preview</Badge>
+                className="rounded-md border p-2.5 flex flex-col gap-2"
+                style={{
+                  backgroundColor: 'var(--dc-warning-bg)',
+                  borderColor: 'var(--dc-warning-border)',
+                  color: 'var(--dc-warning-text)',
+                }}
+              >
+                <p className="text-xs m-0 leading-snug">{pendingRetry.message}</p>
+                <div>
+                  <button
+                    ref={retryButtonRef}
+                    type="button"
+                    disabled={isSubmitting || isSyncing}
+                    onClick={() =>
+                      void retryPendingGuess({
+                        onAfterIncorrect: focusInput,
+                        onAfterComplete: focusResultHeading,
+                        onAfterRetryableError: focusRetryButton,
+                      })
+                    }
+                    className="px-2.5 py-1.5 rounded border text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    style={{
+                      backgroundColor: 'var(--dc-bg-surface)',
+                      borderColor: 'var(--dc-warning-border)',
+                      color: 'var(--dc-text-primary)',
+                    }}
+                  >
+                    <ReplayIcon className="w-3.5 h-3.5" />
+                    <span>{isSubmitting ? 'Retrying...' : 'Retry guess'}</span>
+                  </button>
+                </div>
               </div>
-              <p className="text-xs m-0 mt-1" style={{ color: 'var(--dc-text-secondary)' }}>
-                Today&apos;s challenge is being prepared. Please check again soon.
-              </p>
-            </div>
-          </div>
-        ) : null}
-
-        {demoPreview === 'error' ? (
-          <div
-            className="rounded-md border p-3 flex items-start gap-2.5"
-            style={{
-              backgroundColor: 'var(--dc-bg-surface)',
-              borderColor: 'var(--dc-error-border)',
-            }}
-          >
-            <AlertIcon className="w-4 h-4 mt-0.5 shrink-0" />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <p className="text-xs font-medium m-0" style={{ color: 'var(--dc-error-text)' }}>
-                  API Unavailable State
-                </p>
-                <Badge tone="error">UI Preview</Badge>
-              </div>
-              <p className="text-xs m-0 mt-1" style={{ color: 'var(--dc-text-secondary)' }}>
-                Unable to reach the Daily Cricket API. Your typed guess is preserved and no attempt was lost.
-              </p>
-            </div>
-          </div>
+            ) : null}
+          </form>
         ) : null}
       </section>
     </div>

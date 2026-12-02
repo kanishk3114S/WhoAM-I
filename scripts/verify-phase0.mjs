@@ -167,9 +167,15 @@ function verifyClientBuildAndDist() {
     ['sidePanel', 'storage'],
     'Manifest permissions must be strictly ["sidePanel", "storage"] in Phase 0'
   );
-  assert.ok(
-    !manifest.host_permissions || manifest.host_permissions.length === 0,
-    'Phase 0 manifest must not declare host_permissions'
+  assert.deepEqual(
+    manifest.host_permissions,
+    ['http://localhost:5000/*'],
+    'Manifest host_permissions must contain only the exact local API origin'
+  );
+  assert.match(
+    manifest.content_security_policy?.extension_pages || '',
+    /connect-src 'self' http:\/\/localhost:5000\b/,
+    'Manifest CSP must restrict connect-src strictly to self and the configured API origin'
   );
   assert.ok(
     !manifest.content_scripts || manifest.content_scripts.length === 0,

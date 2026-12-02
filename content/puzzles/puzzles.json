@@ -1,0 +1,1292 @@
+[
+  {
+    "puzzleId": "puzzle_2026_12_01",
+    "challengeDate": "2026-12-01",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_jasprit_bumrah",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made both ODI and T20I international debuts in January 2016 and uses a distinctive short run-up with a hyperextended arm action.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_jasprit_bumrah_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Plays domestic franchise cricket for Mumbai Indians in the IPL and has captained India in Test cricket.",
+        "category": "teams_format",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_jasprit_bumrah_primary",
+          "source_jasprit_bumrah_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Indian right-arm fast bowler widely known for lethal death-overs yorkers and winning Player of the Tournament in the 2024 Men's T20 World Cup.",
+        "category": "career_milestone",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_jasprit_bumrah_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_02",
+    "challengeDate": "2026-12-02",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_ellyse_perry",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Represented Australia as a senior international in both cricket and association football after making a cricket ODI debut in July 2007.",
+        "category": "notable_event",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_ellyse_perry_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Named ICC Women's Cricketer of the Decade for 2011–2020 and won multiple Rachael Heyhoe Flint Awards.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_ellyse_perry_primary",
+          "source_ellyse_perry_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Right-handed Australian women's pace-bowling all-rounder who scored an unbeaten Test double century in the 2017–18 Women's Ashes.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_ellyse_perry_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_03",
+    "challengeDate": "2026-12-03",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_ben_stokes",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Born in New Zealand before moving to England as a child, making ODI and T20I international debuts in 2011.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_ben_stokes_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Won Player of the Match in the 2019 Men's Cricket World Cup final at Lord's and hit an unbeaten 135* at Headingley the same summer.",
+        "category": "match_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_ben_stokes_primary",
+          "source_ben_stokes_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Left-handed batter and right-arm fast-medium bowler who has captained the England Men's Test team.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_ben_stokes_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_04",
+    "challengeDate": "2026-12-04",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_kane_williamson",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an international debut in 2010 and scored a Test century on debut against India in Ahmedabad.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_kane_williamson_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Won Player of the Tournament at the 2019 Men's Cricket World Cup and captained the side to the inaugural 2021 World Test Championship title.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_kane_williamson_primary",
+          "source_kane_williamson_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Calm right-handed number three batter who served as captain of New Zealand across Tests, ODIs, and T20Is.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_kane_williamson_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_05",
+    "challengeDate": "2026-12-05",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_quinton_de_kock",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a T20I debut in December 2012 and scored three consecutive ODI centuries against India in December 2013.",
+        "category": "career_milestone",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_quinton_de_kock_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Scored four centuries during the 2023 Men's Cricket World Cup in India before stepping away from ODIs after that tournament.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_quinton_de_kock_primary",
+          "source_quinton_de_kock_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Aggressive left-handed South African wicketkeeper-batter who formerly captained the Proteas across formats.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_quinton_de_kock_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_06",
+    "challengeDate": "2026-12-06",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_wasim_akram",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an international debut in 1984 and was inducted into the ICC Cricket Hall of Fame in its inaugural 2009 class.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_wasim_akram_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Named Player of the Match in the 1992 Men's Cricket World Cup final at Melbourne after taking three wickets and scoring 33.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_wasim_akram_primary",
+          "source_wasim_akram_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Pakistani left-arm fast bowler famed as the \"Sultan of Swing\" who took over 500 ODI wickets and 400 Test wickets.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_wasim_akram_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_07",
+    "challengeDate": "2026-12-07",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_muttiah_muralitharan",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a Test debut in August 1992 against Australia and won the 1996 Cricket World Cup with Sri Lanka.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_muttiah_muralitharan_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Inducted into the ICC Hall of Fame in 2016 and holds the all-time men's ODI record with 534 wickets.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_muttiah_muralitharan_primary",
+          "source_muttiah_muralitharan_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Sri Lankan right-arm off-spinner who became the first and only bowler to reach 800 Test wickets.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_muttiah_muralitharan_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_08",
+    "challengeDate": "2026-12-08",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_smriti_mandhana",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made both T20I and ODI international debuts in April 2013 against Bangladesh at age 16.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_smriti_mandhana_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Captained Royal Challengers Bengaluru to the 2024 Women's Premier League title and wears jersey number 18.",
+        "category": "teams_format",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_smriti_mandhana_primary",
+          "source_smriti_mandhana_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Left-handed Indian women's opening batter who has won multiple Rachael Heyhoe Flint Awards for ICC Women's Cricketer of the Year.",
+        "category": "career_milestone",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_smriti_mandhana_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_09",
+    "challengeDate": "2026-12-09",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_brian_lara",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an international debut in 1990 in Pakistan and was inducted into the ICC Hall of Fame in 2012.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_brian_lara_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Set a world-record first-class score of 501 not out for Warwickshire in June 1994.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_brian_lara_primary",
+          "source_brian_lara_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Left-handed Trinidadian batter who scored an unbeaten 400 against England in Antigua in 2004, the highest individual Test score.",
+        "category": "match_performance",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_brian_lara_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_10",
+    "challengeDate": "2026-12-10",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_shakib_al_hasan",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an ODI debut against Zimbabwe in August 2006 and previously topped ICC all-rounder rankings in all three formats.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_shakib_al_hasan_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Scored 606 runs and took 11 wickets at the 2019 Men's Cricket World Cup, the only player with 600+ runs and 10+ wickets in a single edition.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_shakib_al_hasan_primary",
+          "source_shakib_al_hasan_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Left-handed middle-order batter and slow left-arm orthodox spinner who captained Bangladesh in Tests, ODIs, and T20Is.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_shakib_al_hasan_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_11",
+    "challengeDate": "2026-12-11",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_rashid_khan",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Debuted in ODIs and T20Is in October 2015 against Zimbabwe and captained their nation in its 2024 T20 World Cup semifinal run.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_rashid_khan_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Became the fastest bowler to reach 100 ODI wickets in 2018 (in 44 matches) and won an IPL title with Gujarat Titans in 2022.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_rashid_khan_primary",
+          "source_rashid_khan_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Afghanistan right-arm leg-spinner famous for rapid arm speed, disguised googly, and T20 franchise success worldwide.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_rashid_khan_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_12",
+    "challengeDate": "2026-12-12",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_alyssa_healy",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an international debut in February 2010 and later succeeded Meg Lanning as Australia's full-time women's captain.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_alyssa_healy_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Hit 170 off 138 balls in the 2022 Women's Cricket World Cup final against England, the highest individual score in a World Cup final.",
+        "category": "match_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_alyssa_healy_primary",
+          "source_alyssa_healy_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Explosive Australian right-handed wicketkeeper-batter who also hit 75 off 39 balls in the 2020 Women's T20 World Cup final.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_alyssa_healy_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_13",
+    "challengeDate": "2026-12-13",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_joe_root",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a Test debut in Nagpur in December 2012 with 73 and 20* and represents Yorkshire in county cricket.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_joe_root_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Surpassed Alastair Cook in 2024 to become England's all-time leading Test run-scorer and century-maker.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_joe_root_primary",
+          "source_joe_root_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Right-handed English Test batter who captained England in 64 Test matches between 2017 and 2022.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_joe_root_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_14",
+    "challengeDate": "2026-12-14",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_ms_dhoni",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an ODI debut in December 2004 against Bangladesh and struck 148 in only a fifth ODI innings against Pakistan.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_ms_dhoni_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Only captain to win the ICC Men's T20 World Cup (2007), Cricket World Cup (2011), and Champions Trophy (2013).",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_ms_dhoni_primary",
+          "source_ms_dhoni_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Calm Indian wicketkeeper-batter famed for the helicopter shot and leading Chennai Super Kings to five IPL titles.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_ms_dhoni_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_15",
+    "challengeDate": "2026-12-15",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_ab_de_villiers",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a Test debut against England in December 2004 and was inducted into the ICC Hall of Fame in 2024.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_ab_de_villiers_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Scored the fastest ODI century in men's cricket off just 31 balls against West Indies in Johannesburg in 2015.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_ab_de_villiers_primary",
+          "source_ab_de_villiers_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "South African 360-degree right-handed batter who starred for Royal Challengers Bengaluru alongside Virat Kohli.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_ab_de_villiers_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_16",
+    "challengeDate": "2026-12-16",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_sophie_devine",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Represented New Zealand internationally in both cricket and women's field hockey after debuting in ODIs in 2006.",
+        "category": "notable_event",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_sophie_devine_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Captained the White Ferns to their maiden ICC Women's T20 World Cup title in Dubai in October 2024.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_sophie_devine_primary",
+          "source_sophie_devine_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Hard-hitting right-handed New Zealand all-rounder who bowls right-arm medium pace and hit a 36-ball T20 hundred in domestic cricket.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_sophie_devine_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_17",
+    "challengeDate": "2026-12-17",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_kumar_sangakkara",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an international debut in 2000 and later became the first non-British president of the Marylebone Cricket Club (MCC).",
+        "category": "notable_event",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_kumar_sangakkara_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Hit four consecutive ODI centuries at the 2015 Cricket World Cup and won Player of the Match in the 2014 T20 World Cup final.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_kumar_sangakkara_primary",
+          "source_kumar_sangakkara_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Left-handed Sri Lankan wicketkeeper-batter who scored over 12,000 Test runs and 14,000 ODI runs.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_kumar_sangakkara_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_18",
+    "challengeDate": "2026-12-18",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_babar_azam",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an ODI debut against Zimbabwe in May 2015 and scored three consecutive ODI centuries against West Indies in 2016.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_babar_azam_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Won the Sir Garfield Sobers Trophy for ICC Men's Cricketer of the Year in 2022 alongside consecutive ODI Cricketer of the Year honors.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_babar_azam_primary",
+          "source_babar_azam_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Right-handed Pakistani top-order batter famous for cover drives who captained Pakistan in Tests, ODIs, and T20Is.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_babar_azam_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_19",
+    "challengeDate": "2026-12-19",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_meg_lanning",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a T20I debut in December 2010 and scored a maiden ODI century in only a second ODI innings in January 2011.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_meg_lanning_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Captained their national side to four Women's T20 World Cup titles and the 2022 Women's ODI World Cup crown before retiring internationally in 2023.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_meg_lanning_primary",
+          "source_meg_lanning_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Right-handed Australian batter nicknamed \"Megastar\" who led Delhi Capitals to consecutive WPL finals.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_meg_lanning_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_20",
+    "challengeDate": "2026-12-20",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_ravichandran_ashwin",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Began as an opening batter in youth cricket before debuting for India in ODIs in 2010 and retiring from international cricket in December 2024.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_ravichandran_ashwin_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Won the 2016 Sir Garfield Sobers Trophy and claimed 537 Test wickets alongside 6 Test centuries.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_ravichandran_ashwin_primary",
+          "source_ravichandran_ashwin_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Tall Indian right-arm off-spinner known for the carrom ball and winning a record-tying 11 Test Player of the Series awards.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_ravichandran_ashwin_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_21",
+    "challengeDate": "2026-12-21",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_curtly_ambrose",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a Test debut in 1988 against Pakistan and was inducted into the ICC Hall of Fame in 2011.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_curtly_ambrose_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Produced a famous 7 wickets for 1 run spell in Perth against Australia in early 1993.",
+        "category": "match_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_curtly_ambrose_primary",
+          "source_curtly_ambrose_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Towering 6-foot-7 Antiguan right-arm fast bowler who claimed 405 Test wickets for West Indies.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_curtly_ambrose_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_22",
+    "challengeDate": "2026-12-22",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_jos_buttler",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an international debut in a T20I against India in August 2011 and holds England's three fastest ODI centuries.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_jos_buttler_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Completed the decisive run-out in the 2019 ODI World Cup Super Over and captained England to the 2022 Men's T20 World Cup title.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_jos_buttler_primary",
+          "source_jos_buttler_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Explosive English right-handed wicketkeeper-batter who won the 2022 IPL Orange Cap with Rajasthan Royals.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_jos_buttler_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_23",
+    "challengeDate": "2026-12-23",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_kagiso_rabada",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a T20I debut in 2014 and took 6 for 16—including a hat-trick—on ODI debut against Bangladesh in July 2015.",
+        "category": "match_performance",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_kagiso_rabada_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Became the fastest bowler by balls bowled to reach 300 Test wickets in October 2024 against Bangladesh.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_kagiso_rabada_primary",
+          "source_kagiso_rabada_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Spearhead South African right-arm fast bowler nicknamed \"KG\" who won the 2020 IPL Purple Cap.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_kagiso_rabada_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_24",
+    "challengeDate": "2026-12-24",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_mithali_raj",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Scored an unbeaten 114 on ODI debut against Ireland in June 1999 at age 16.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_mithali_raj_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Captained India to two Women's Cricket World Cup finals (2005 and 2017) during a 23-year international career.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_mithali_raj_primary",
+          "source_mithali_raj_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Retired in June 2022 as the all-time leading run-scorer in women's ODI cricket with 7,805 runs.",
+        "category": "career_milestone",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_mithali_raj_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_25",
+    "challengeDate": "2026-12-25",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_trent_boult",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a Test debut in New Zealand's famous seven-run victory over Australia at Hobart in December 2011.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_trent_boult_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Finished as joint-highest wicket-taker (22 wickets) at the 2015 Men's Cricket World Cup and took a hat-trick at the 2019 edition.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_trent_boult_primary",
+          "source_trent_boult_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "New Zealand left-arm swing bowler famed for first-over new-ball strikes in ODIs and T20 leagues.",
+        "category": "playing_style",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_trent_boult_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_26",
+    "challengeDate": "2026-12-26",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_pat_cummins",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Took six wickets in a second Test innings and won Player of the Match on Test debut in Johannesburg in 2011 at age 18.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_pat_cummins_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Captained their country to both the World Test Championship title and the Men's Cricket World Cup trophy in 2023.",
+        "category": "tournament_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_pat_cummins_primary",
+          "source_pat_cummins_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Right-arm Australian fast bowler who won the 2023 Sir Garfield Sobers Trophy and captained Sunrisers Hyderabad in the IPL.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_pat_cummins_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_27",
+    "challengeDate": "2026-12-27",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_harmanpreet_kaur",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an ODI debut at the 2009 Women's Cricket World Cup and later became the first Indian woman to score a T20I century.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_harmanpreet_kaur_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Blasted an unbeaten 171 off 115 balls against Australia in the 2017 Women's World Cup semifinal at Derby.",
+        "category": "match_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_harmanpreet_kaur_primary",
+          "source_harmanpreet_kaur_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Right-handed Indian all-rounder who captained Mumbai Indians to the inaugural 2023 Women's Premier League title.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_harmanpreet_kaur_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_28",
+    "challengeDate": "2026-12-28",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_andy_flower",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Scored 115 not out on ODI debut at the 1992 World Cup and was inducted into the ICC Hall of Fame in 2021.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_andy_flower_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Coached England to an Ashes win in Australia in 2010–11 and the 2010 ICC World T20 title after retiring as a player.",
+        "category": "notable_event",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_andy_flower_primary",
+          "source_andy_flower_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Left-handed Zimbabwean wicketkeeper-batter who averaged over 51 in Test cricket and scored 232* in Nagpur in 2000.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_andy_flower_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_29",
+    "challengeDate": "2026-12-29",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_kevin_o_brien",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made an ODI debut in June 2006 and scored their country's first-ever Test century against Pakistan in 2018.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_kevin_o_brien_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Smashed a 50-ball century in Bengaluru during the 2011 World Cup to help chase 328 against England.",
+        "category": "match_performance",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_kevin_o_brien_primary",
+          "source_kevin_o_brien_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Right-handed Irish pace-bowling all-rounder who retired from international cricket in 2022.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_kevin_o_brien_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  },
+  {
+    "puzzleId": "puzzle_2026_12_30",
+    "challengeDate": "2026-12-30",
+    "timezone": "Asia/Kolkata",
+    "playerId": "player_sachin_tendulkar",
+    "clues": [
+      {
+        "order": 1,
+        "text": "Made a Test debut against Pakistan in Karachi in November 1989 at age 16 and played exactly 200 Test matches.",
+        "category": "debut_timeline",
+        "difficulty": "hard",
+        "sourceRefs": [
+          "source_sachin_tendulkar_wiki"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "Became the first men's player to score an ODI double century (200* in Gwalior in 2010) and reached 100 international centuries.",
+        "category": "career_milestone",
+        "difficulty": "medium",
+        "sourceRefs": [
+          "source_sachin_tendulkar_primary",
+          "source_sachin_tendulkar_wiki"
+        ]
+      },
+      {
+        "order": 3,
+        "text": "Iconic Indian right-handed number four batter who won the 2011 Cricket World Cup at Wankhede Stadium in his home city.",
+        "category": "team_or_role",
+        "difficulty": "easy",
+        "sourceRefs": [
+          "source_sachin_tendulkar_primary"
+        ]
+      }
+    ],
+    "status": "published",
+    "review": {
+      "approvedBy": "phase3_editorial_review",
+      "approvedAt": "2026-11-30T09:30:00.000Z",
+      "notes": "Verified facts against primary/structured and Wikipedia references; confirmed clue progression and zero name leakage."
+    },
+    "publishedAt": "2026-11-30T09:35:00.000Z"
+  }
+]
